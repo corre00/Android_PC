@@ -87,7 +87,7 @@ jobs:
           cd "$RUNNER_WORKSPACE/android-pc-src"
           repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs
           mkdir -p .repo/local_manifests
-          cp "$RUNNER_WORKSPACE/android-pc-config/local_manifest.xml" .repo/local_manifests/pc.xml
+          git -C "$RUNNER_WORKSPACE/android-pc-config" show HEAD:local_manifest.xml > .repo/local_manifests/pc.xml
           python3 - <<'PY'
           from pathlib import Path
           p = Path(".repo/local_manifests/pc.xml")
