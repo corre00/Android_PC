@@ -9,9 +9,10 @@ $(call inherit-product, vendor/lineage/config/common_full_tablet_wifionly.mk)
 
 PRODUCT_NAME := lineage_pc_x86_64
 PRODUCT_DEVICE := pc_x86_64
-PRODUCT_BRAND := LineageOS
-PRODUCT_MODEL := PC
-PRODUCT_MANUFACTURER := Generic
+# ANDROID PC identity (the build target name remains lineage_pc_x86_64 for compatibility).
+PRODUCT_BRAND := ANDROID PC
+PRODUCT_MODEL := ANDROID PC
+PRODUCT_MANUFACTURER := ANDROID PC
 
 # Local-only additions for personal test builds (never published); skipped when the folder is absent.
 $(call inherit-product-if-exists, vendor/gbos-local/gbos_local.mk)
