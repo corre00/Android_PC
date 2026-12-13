@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Administrador de tareas</string>
+    <string name="settings_summary">Consulta qué aplicaciones consumen más recursos</string>
+
+    <string name="cpu_memory_title">CPU y memoria</string>
+    <string name="cpu_model_threads">%1$s, %2$d hilos</string>
+    <string name="cpu_user">Usuario</string>
+    <string name="cpu_system">Sistema</string>
+    <string name="memory_title">Memoria utilizada</string>
+    <string name="swap_title">Memoria de intercambio utilizada</string>
+    <string name="memory_used">En uso</string>
+    <string name="memory_buffers">Búferes</string>
+    <string name="memory_cached">En caché</string>
+    <string name="memory_free">Libre</string>
+
+    <string name="processes_title">Procesos</string>
+    <string name="column_task">Tarea</string>
+    <string name="column_app">Aplicación</string>
+    <string name="column_process">Proceso</string>
+    <string name="column_cpu">Uso de CPU</string>
+    <string name="column_memory">Memoria</string>
+    <string name="column_cpu_time">Tiempo de CPU</string>
+    <string name="sort_ascending">Ascendente</string>
+    <string name="sort_descending">Descendente</string>
+    <string name="sort_direction">Orden: %1$s</string>
+    <string name="process_name_pid">%1$s (%2$d)</string>
+
+    <string name="back">Atrás</string>
+    <string name="end_task">Finalizar tarea</string>
+    <string name="end_task_failed">No se pudo finalizar %1$s. Inténtalo de nuevo.</string>
+    <string name="app_not_running">%1$s ya no está en ejecución. Vuelve a la lista.</string>
+
+    <string name="wakelocks_title">Bloqueos de activación</string>
+    <string name="wakelocks_none">Nada está impidiendo que el PC entre en reposo.</string>
+    <string name="wakelock_source_system">Sistema</string>
+    <string name="wakelock_source_kernel">Núcleo</string>
+    <string name="loading">Leyendo procesos</string>
+    <string name="of_total">de %1$s</string>
+    <string name="axis_percent">%1$d%%</string>
+    <string name="chart_start">Hace 2 min</string>
+    <string name="chart_now">Ahora</string>
+
+    <string name="tab_processes">Procesos</string>
+    <string name="tab_performance">Rendimiento</string>
+    <string name="tab_app_history">Historial de aplicaciones</string>
+    <string name="tab_startup">Aplicaciones de inicio</string>
+    <string name="tab_users">Usuarios</string>
+    <string name="tab_details">Detalles</string>
+    <string name="tab_services">Servicios</string>
+    <string name="tab_memory">Memoria</string>
+    <string name="shortcut_hint">Ctrl+Tab o Ctrl+1 a 7 para cambiar de página.</string>
+
+    <string name="group_apps">Aplicaciones</string>
+    <string name="group_background">Procesos en segundo plano</string>
+    <string name="column_disk">Disco</string>
+    <string name="column_network">Red</string>
+    <string name="column_network_total">Datos de red</string>
+    <string name="column_cpu_short">CPU</string>
+    <string name="column_name">Nombre</string>
+    <string name="column_pid">PID</string>
+    <string name="column_status">Estado</string>
+    <string name="column_user">Usuario</string>
+    <string name="column_threads">Hilos</string>
+    <string name="column_processes">Procesos</string>
+    <string name="column_service">Servicio</string>
+    <string name="column_running_for">Tiempo de ejecución</string>
+    <string name="column_start_at_boot">Iniciar con el PC</string>
+
+    <string name="perf_disk">Disco (%1$s)</string>
+    <string name="perf_network">Red (%1$s)</string>
+    <string name="perf_gpu">GPU</string>
+    <string name="perf_overview">Resumen</string>
+    <string name="perf_overview_count">%1$d recursos</string>
+    <string name="perf_receive_send">Recepción %1$s, envío %2$s</string>
+    <string name="fact_utilization">Uso</string>
+    <string name="fact_speed">Velocidad</string>
+    <string name="fact_max_speed">Velocidad máxima</string>
+    <string name="fact_cores">Núcleos</string>
+    <string name="fact_logical">Procesadores lógicos</string>
+    <string name="fact_processes">Procesos</string>
+    <string name="fact_threads">Hilos</string>
+    <string name="fact_uptime">Tiempo encendido</string>
+    <string name="fact_active_time">Tiempo activo</string>
+    <string name="fact_transfer_rate">Tasa de transferencia</string>
+    <string name="fact_read">Lectura</string>
+    <string name="fact_write">Escritura</string>
+    <string name="fact_read_speed">Velocidad de lectura</string>
+    <string name="fact_write_speed">Velocidad de escritura</string>
+    <string name="fact_receive">Recibidos</string>
+    <string name="fact_send">Enviados</string>
+    <string name="fact_interface">Interfaz</string>
+    <string name="fact_video_memory">Memoria de vídeo</string>
+    <string name="fact_temperature">Temperatura</string>
+    <string name="fact_driver">Controlador</string>
+    <string name="gpu_load_not_reported">Sin datos</string>
+    <string name="value_celsius">%1$d °C</string>
+
+    <string name="status_running">En ejecución</string>
+    <string name="status_closed">Cerrado</string>
+    <string name="status_enabled">Activado</string>
+    <string name="status_disabled">Desactivado</string>
+    <string name="status_foreground">Primer plano</string>
+    <string name="status_background">Segundo plano</string>
+    <string name="app_history_hint">Tiempo de CPU desde que se abrió esta ventana y datos de red desde que se inició el PC.</string>
+    <string name="app_history_empty">Ninguna aplicación ha utilizado todavía el PC.</string>
+    <string name="startup_hint">Aplicaciones que se inician al encender el PC.</string>
+    <string name="startup_empty">Ninguna aplicación se inicia con el PC.</string>
+    <string name="startup_failed">No se pudo cambiar %1$s. Inténtalo de nuevo.</string>
+    <string name="users_hint">Procesos en ejecución para cada usuario de este PC.</string>
+    <string name="users_empty">No hay nada en ejecución para este usuario.</string>
+    <string name="user_system">Usuario del sistema</string>
+    <string name="user_named">Usuario %1$d</string>
+    <string name="user_current">Usuario %1$d (tú)</string>
+    <string name="user_summary">%1$d procesos, %2$s de memoria, %3$s de CPU</string>
+    <string name="details_hint">Todos los procesos con su PID, usuario y estado.</string>
+    <string name="details_empty">No se han encontrado procesos.</string>
+    <string name="state_running">En ejecución</string>
+    <string name="state_sleeping">En reposo</string>
+    <string name="state_waiting">Esperando al disco</string>
+    <string name="state_idle">Inactivo</string>
+    <string name="state_stopped">Detenido</string>
+    <string name="state_zombie">Finalizado</string>
+    <string name="state_unknown">Desconocido</string>
+    <string name="services_hint">Servicios activos y elementos que impiden que el PC entre en reposo.</string>
+    <string name="services_empty">No hay servicios en ejecución.</string>
+</resources>
