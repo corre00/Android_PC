@@ -44,8 +44,8 @@ jobs:
           fi
           free -h
           mem_kb=$(awk '/MemTotal/ {print $2}' /proc/meminfo)
-          if [ "$mem_kb" -lt 30000000 ]; then
-            echo "::error::Se necesitan al menos 30 GiB de RAM."
+          if [ "$mem_kb" -lt 10000000 ]; then
+            echo "::error::Se necesitan al menos 10 GiB de RAM para este intento reducido."
             exit 1
           fi
           required=(repo git git-lfs python3 java meson rustup cargo grub2-mkimage sbsign sbverify openssl xorriso mcopy mkfs.vfat curl rpm2cpio cpio)
@@ -88,7 +88,7 @@ jobs:
               raise SystemExit("No se pudo configurar el árbol de dispositivo privado ANDROID PC.")
           p.write_text(s)
           PY
-          repo sync -c --force-sync --no-clone-bundle --no-tags -j"$(nproc)"
+          repo sync -c --force-sync --no-clone-bundle --no-tags -j2
 
       - name: Preparar claves Secure Boot, shim y herramientas Rust
         shell: bash
@@ -127,7 +127,7 @@ jobs:
         shell: bash
         env:
           GOGC: "50"
-          GOMEMLIMIT: "28GiB"
+          GOMEMLIMIT: "9GiB"
         run: |
           set -euo pipefail
           cd "$RUNNER_WORKSPACE/android-pc-src"
@@ -136,7 +136,7 @@ jobs:
           fi
           source build/envsetup.sh
           lunch lineage_pc_x86_64-userdebug
-          m systemimage -j"$(nproc)"
+          m systemimage -j2
 
       - name: Generar ISO y SHA-256
         shell: bash
