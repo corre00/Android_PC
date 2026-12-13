@@ -44,8 +44,8 @@ jobs:
           fi
           free -h
           mem_kb=$(awk '/MemTotal/ {print $2}' /proc/meminfo)
-          if [ "$mem_kb" -lt 10000000 ]; then
-            echo "::error::Se necesitan al menos 10 GiB de RAM para este intento reducido."
+          if [ "$mem_kb" -lt 5000000 ]; then
+            echo "::error::Se necesitan al menos 5 GiB de RAM para este intento experimental."
             exit 1
           fi
           required=(repo git git-lfs python3 java meson rustup cargo grub2-mkimage sbsign sbverify openssl xorriso mcopy mkfs.vfat curl rpm2cpio cpio)
@@ -127,7 +127,7 @@ jobs:
         shell: bash
         env:
           GOGC: "50"
-          GOMEMLIMIT: "9GiB"
+          GOMEMLIMIT: "5GiB"
         run: |
           set -euo pipefail
           cd "$RUNNER_WORKSPACE/android-pc-src"
@@ -136,7 +136,7 @@ jobs:
           fi
           source build/envsetup.sh
           lunch lineage_pc_x86_64-userdebug
-          m systemimage -j2
+          m systemimage -j1
 
       - name: Generar ISO y SHA-256
         shell: bash
