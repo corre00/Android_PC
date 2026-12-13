@@ -29,7 +29,7 @@ Este documento separa identidad, localización, integración y validación técn
 ### Fase 3 — Español de España
 - [x] Establecer español de España como idioma preferido del producto (`PRODUCT_LOCALES := es_ES`).
 - [ ] Traducir todas las cadenas visibles del launcher, ajustes, escritorio y overlays (primeros recursos de fondos y launcher preparados).
-- [ ] Revisar textos de inicio, instalador, recuperación y documentación.
+- [ ] Revisar textos de inicio, recuperación y documentación. (PcLogin y PcInstaller ya tienen recursos es-ES preparados.)
 - [ ] Evitar que se muestre portugués al usar español; conservar los recursos originales de otros idiomas.
 - [ ] Comprobar que no queden cadenas visibles en inglés cuando sean traducibles.
 - [ ] Mantener nombres técnicos, identificadores, marcas y licencias originales.
