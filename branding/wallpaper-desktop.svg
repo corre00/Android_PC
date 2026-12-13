@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">ANDROID PC — Escritorio oficial</title>
+  <desc id="desc">Fondo original de escritorio en negro grafito, azul eléctrico y verde lima, con geometría tecnológica y la marca ANDROID PC.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#020611"/>
+      <stop offset=".48" stop-color="#07182b"/>
+      <stop offset="1" stop-color="#02050d"/>
+    </linearGradient>
+    <radialGradient id="blueGlow">
+      <stop offset="0" stop-color="#087bff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#087bff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00eaff" stop-opacity=".05"/>
+      <stop offset=".5" stop-color="#00b8ff" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#087bff" stop-opacity=".05"/>
+    </linearGradient>
+    <linearGradient id="word" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f4f8ff"/>
+      <stop offset=".72" stop-color="#cce9ff"/>
+      <stop offset="1" stop-color="#00d9f5"/>
+    </linearGradient>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="#1b5b8b" stroke-opacity=".16" stroke-width="1"/>
+      <circle cx="0" cy="0" r="2" fill="#39caff" fill-opacity=".35"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#background)"/>
+  <rect width="1920" height="1080" fill="url(#grid)"/>
+  <ellipse cx="1450" cy="480" rx="700" ry="650" fill="url(#blueGlow)"/>
+  <ellipse cx="400" cy="950" rx="650" ry="360" fill="url(#blueGlow)"/>
+  <g fill="none" stroke="url(#line)" stroke-width="3">
+    <path d="M-100 760 520 140h360l480 480h700"/>
+    <path d="M-80 850 560 210h270l510 510h720"/>
+    <path d="M-60 940 600 280h180l540 540h700"/>
+    <path d="M1250 -80 850 320v250l460 460h720"/>
+    <path d="M1390 -80 970 340v180l470 470h590"/>
+  </g>
+  <g fill="none" stroke="#1d8dce" stroke-opacity=".45">
+    <circle cx="1435" cy="475" r="300" stroke-width="2"/>
+    <circle cx="1435" cy="475" r="360" stroke-width="1" stroke-dasharray="8 18"/>
+    <circle cx="1435" cy="475" r="430" stroke-width="1" stroke-dasharray="2 16"/>
+  </g>
+  <g transform="translate(1160 200)">
+    <rect x="0" y="0" width="550" height="365" rx="42" fill="#071525" fill-opacity=".55" stroke="#1bbcff" stroke-opacity=".65" stroke-width="5"/>
+    <rect x="24" y="24" width="502" height="317" rx="28" fill="#06101e" stroke="#286b9e" stroke-width="2"/>
+    <path d="M220 370v88m110-88v88m-180 20h360" fill="none" stroke="#8acdf5" stroke-opacity=".7" stroke-width="15" stroke-linecap="round"/>
+    <path d="M80 250c105-165 290-190 405-65-82 155-278 190-405 65Z" fill="none" stroke="#00c9ff" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="282" cy="174" r="74" fill="#9bea22"/>
+    <path d="M238 142 218 114m108 28 20-28" stroke="#9bea22" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="260" cy="170" r="9" fill="#071525"/>
+    <circle cx="305" cy="170" r="9" fill="#071525"/>
+    <path d="M260 205q22 18 45 0" fill="none" stroke="#071525" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(150 355)">
+    <text x="0" y="0" font-family="Arial,Helvetica,sans-serif" font-size="118" font-weight="800" letter-spacing="3" fill="url(#word)">ANDROID</text>
+    <text x="8" y="142" font-family="Arial,Helvetica,sans-serif" font-size="132" font-weight="900" letter-spacing="18" fill="#00d9f5">PC</text>
+    <path d="M8 190H600" stroke="#00d9f5" stroke-width="5"/>
+    <text x="8" y="245" font-family="Arial,Helvetica,sans-serif" font-size="30" letter-spacing="5" fill="#a8d9f5">ANDROID PARA ORDENADORES</text>
+    <text x="8" y="300" font-family="Arial,Helvetica,sans-serif" font-size="20" letter-spacing="4" fill="#5f9fc8">PROYECTO INDEPENDIENTE · x86_64</text>
+  </g>
+  <g fill="#72d9ff">
+    <circle cx="1030" cy="190" r="5"/><circle cx="1080" cy="240" r="3"/>
+    <circle cx="1125" cy="810" r="4"/><circle cx="1690" cy="780" r="5"/>
+    <circle cx="180" cy="250" r="4"/><circle cx="750" cy="860" r="3"/>
+  </g>
+  <path d="M0 1068H1920" stroke="#00c9ff" stroke-width="5" stroke-opacity=".8"/>
+</svg>
