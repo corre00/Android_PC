@@ -32,11 +32,31 @@ Revisión de los repositorios upstream declarados en `local_manifest.xml`, en la
 - Pendiente validar también los marcadores de formato, compilar y revisar la interfaz en ejecución.
 - La traducción utiliza ANDROID PC en los textos visibles de marca. Los nombres técnicos de recursos y las opciones externas de Secure Boot se conservan.
 
+## Launcher3, Settings y SystemUI
+
+Las tres aplicaciones ya disponen de una base de traducción española en sus revisiones PC. No se ha sustituido esa traducción general.
+
+La comparación de claves entre recursos base y españoles detectó cadenas añadidas en inglés que no estaban cubiertas:
+
+- **Launcher3:** 18 cadenas, incluidas categorías del cajón, creación de carpetas y textos del espacio de trabajo.
+- **Settings:** 2 cadenas relacionadas con gestos del panel táctil y detección de gestos sobre el teclado.
+- **SystemUI:** 33 cadenas relacionadas con la bandeja Linux, notificaciones del escritorio y la integración del teléfono CapivaConnect.
+
+Se han preparado recursos complementarios en:
+
+- `localization/pc-apps/Launcher3/res/values-es-rES/strings.xml`
+- `localization/pc-apps/Settings/res/values-es-rES/strings.xml`
+- `localization/pc-apps/SystemUI/res/values-es-rES/strings.xml`
+
+Se comprobó que todas las claves añadidas existen en los recursos base correspondientes y que los marcadores de formato coinciden. Esto es una comprobación estática, no una compilación.
+
+Framework también contiene una traducción regional `values-es-rES`; queda revisar sus recursos PC específicos y los componentes restantes del sistema.
+
 ## Criterio de integración
 
 Los recursos preparados son una capa de localización independiente. No se modificarán los originales del proveedor ni se cambiará `local_manifest.xml` hasta disponer de una copia privada propia del proveedor, verificada en GitHub.
 
-La ausencia de un directorio español se ha comprobado en las listas de recursos consultadas para estas dos aplicaciones. No se extrapola ese resultado a todos los componentes de Android.
+La ausencia de un directorio español se ha comprobado en PcLogin y PcInstaller. Launcher3, Settings y SystemUI ya disponen de traducción española general; se han añadido únicamente las cadenas PC que faltaban.
 
 ## Estado
 
@@ -46,6 +66,7 @@ La ausencia de un directorio español se ha comprobado en las listas de recursos
 - [x] Preparar traducción es-ES de PcInstaller.
 - [x] Comprobar correspondencia de las 344 claves XML de PcInstaller.
 - [ ] Verificar marcadores de formato y estructura XML con herramientas de compilación Android.
-- [ ] Auditar Launcher3 y Settings con los nombres y revisiones exactos del manifiesto.
-- [ ] Auditar SystemUI y Framework en la revisión Android 17 utilizada.
+- [x] Auditar recursos españoles existentes de Launcher3, Settings y SystemUI.
+- [x] Añadir las cadenas PC que faltaban en esos tres componentes.
+- [ ] Auditar las cadenas específicas de PC en Framework y los demás componentes.
 - [ ] Integrar en una copia propia del proveedor y compilar para validar.
