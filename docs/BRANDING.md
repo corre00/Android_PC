@@ -32,3 +32,10 @@ ANDROID PC es una identidad independiente. No implica afiliación, patrocinio ni
 3. Probar cada modificación del sistema en una rama separada.
 4. No publicar una ISO como estable sin compilarla y probarla en hardware real.
 5. Mantener la documentación técnica original mientras se prepara su traducción y adaptación.
+
+## Fondo de escritorio original
+
+- `branding/wallpaper-desktop.svg`: diseño vectorial original ANDROID PC en formato panorámico 16:9 (1920 × 1080).
+- Paleta: negro/grafito, azul eléctrico/cian y verde lima.
+- El SVG es el archivo maestro editable. Android normalmente necesita un recurso rasterizado compatible (por ejemplo PNG o JPEG) y su incorporación al paquete de fondos de pantalla de `vendor/pc/ui`.
+- Este recurso todavía no está integrado en la imagen Android. Antes hay que convertirlo a PNG con resolución y densidad adecuadas, revisar el resultado y modificar el módulo de wallpapers respetando su estructura y licencias.
