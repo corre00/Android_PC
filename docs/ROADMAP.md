@@ -53,7 +53,7 @@ Este documento separa identidad, localización, integración y validación técn
 - [ ] Conservar recursos originales y vía de recuperación.
 
 ### Fase 6 — Compilación y pruebas
-- [ ] Preparar entorno de compilación compatible.
+- [x] Documentar requisitos y secuencia del entorno de compilación.\n- [ ] Preparar entorno de compilación compatible.
 - [ ] Compilar una imagen de prueba.
 - [ ] Probar BIOS/UEFI, escritorio, gráficos, audio, red, suspensión y actualización.
 - [ ] Verificar idioma español en primer arranque y en ajustes.
