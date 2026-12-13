@@ -33,6 +33,7 @@ ANDROID PC es el nombre de trabajo de esta distribución independiente para orde
 - [Hoja de ruta del proyecto](docs/ROADMAP.md)
 - [Personalización de Android](docs/ANDROID-CUSTOMIZATION.md)
 - [Mapa de dependencias y componentes externos](docs/DEPENDENCIES.md)
+- [Integración del fondo de escritorio](docs/WALLPAPER-INTEGRATION.md)
 
 ## Créditos y licencias
 
