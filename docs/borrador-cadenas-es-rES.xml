@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Borrador para vendor/pc/ui. No integrado hasta disponer de la copia propia del proveedor. -->
+<resources>
+    <string name="styles_wallpaper_button_text">Cambiar fondo de pantalla</string>
+    <string name="wp_01_luca_7b9poetdnj0_title">Amanecer en Los Ángeles</string>
+    <string name="wp_01_luca_7b9poetdnj0_by">Fotografía de Luca Micheli en Unsplash</string>
+    <string name="wp_02_luca_b3bapx4jqny_title">Costa junto a una formación rocosa al atardecer</string>
+    <string name="wp_02_luca_b3bapx4jqny_by">Fotografía de Luca Micheli en Unsplash</string>
+    <string name="wp_03_luca_b8drrjlhwc0_title">Silueta de la Torre de la Doncella</string>
+    <string name="wp_03_luca_b8drrjlhwc0_by">Fotografía de Luca Micheli en Unsplash</string>
+    <string name="wp_04_luca_q7htkhmw66y_title">Torre Eiffel y Los Inválidos, en París</string>
+    <string name="wp_04_luca_q7htkhmw66y_by">Fotografía de Luca Micheli en Unsplash</string>
+    <string name="wp_05_luca_y0gn4xfei90_title">Colina rocosa junto a masas de agua</string>
+    <string name="wp_05_luca_y0gn4xfei90_by">Fotografía de Luca Micheli en Unsplash</string>
+    <string name="wp_06_luca_mz4rmsycgdg_title">Estrella fugaz y Vía Láctea de noche</string>
+    <string name="wp_06_luca_mz4rmsycgdg_by">Fotografía de Luca Micheli en Unsplash</string>
+    <string name="wp_07_luca_r9rw20trq0y_title">Carretera sinuosa entre las colinas de la Toscana</string>
+    <string name="wp_07_luca_r9rw20trq0y_by">Fotografía de Luca Micheli en Unsplash</string>
+    <string name="wp_08_luca_ruwkmt3nu58_title">Vestrahorn reflejado en la arena negra</string>
+    <string name="wp_08_luca_ruwkmt3nu58_by">Fotografía de Luca Micheli en Unsplash</string>
+    <string name="wp_09_martin_7zou5z2g72u_title">Curvas abstractas moradas, rosas y azules</string>
+    <string name="wp_09_martin_7zou5z2g72u_by">Fotografía de Martin Martz en Unsplash</string>
+    <string name="wp_10_martin_8_pimx0ghmu_title">Formas abstractas fluidas en morado intenso y naranja</string>
+    <string name="wp_10_martin_8_pimx0ghmu_by">Fotografía de Martin Martz en Unsplash</string>
+    <string name="wp_11_martin_ct1qziokmi4_title">Formas onduladas abstractas en azul oscuro y verde</string>
+    <string name="wp_11_martin_ct1qziokmi4_by">Fotografía de Martin Martz en Unsplash</string>
+    <string name="wp_12_martin_hdm4lqjav4s_title">Formas onduladas</string>
+    <string name="wp_12_martin_hdm4lqjav4s_by">Fotografía de Martin Martz en Unsplash</string>
+    <string name="wp_13_martin_rlb48buaewc_title">Fondo abstracto azul con formas onduladas</string>
+    <string name="wp_13_martin_rlb48buaewc_by">Fotografía de Martin Martz en Unsplash</string>
+    <string name="wp_14_martin_w0nrebxbsjm_title">Formas onduladas azules y naranjas</string>
+    <string name="wp_14_martin_w0nrebxbsjm_by">Fotografía de Martin Martz en Unsplash</string>
+    <string name="wp_15_martin_qzfu2k5iz7i_title">Formas onduladas azules y moradas</string>
+    <string name="wp_15_martin_qzfu2k5iz7i_by">Fotografía de Martin Martz en Unsplash</string>
+    <string name="wp_16_martin_xa4v5vqlats_title">Objeto curvo en blanco y negro</string>
+    <string name="wp_16_martin_xa4v5vqlats_by">Fotografía de Martin Martz en Unsplash</string>
+    <string name="wp_17_plufow_5q6yzn8ckuy_title">Fondo azul y verde desenfocado</string>
+    <string name="wp_17_plufow_5q6yzn8ckuy_by">Fotografía de Plufow Le Studio en Unsplash</string>
+    <string name="wp_18_plufow_vdxu2m_jlfm_title">Fondo rosa y azul desenfocado</string>
+    <string name="wp_18_plufow_vdxu2m_jlfm_by">Fotografía de Plufow Le Studio en Unsplash</string>
+    <string name="wp_19_plufow_yiw5pmd0fww_title">Degradado minimalista</string>
+    <string name="wp_19_plufow_yiw5pmd0fww_by">Fotografía de Plufow Le Studio en Unsplash</string>
+    <string name="wp_20_plufow_ae8mx8_vqss_title">Fondo con degradado en tonos pastel suaves</string>
+    <string name="wp_20_plufow_ae8mx8_vqss_by">Fotografía de Plufow Le Studio en Unsplash</string>
+    <string name="wp_21_plufow_izgxxjshuz4_title">Degradado estético</string>
+    <string name="wp_21_plufow_izgxxjshuz4_by">Fotografía de Plufow Le Studio en Unsplash</string>
+    <string name="wp_22_plufow_lrcpex_5zuq_title">Fondo rojo, blanco y azul desenfocado</string>
+    <string name="wp_22_plufow_lrcpex_5zuq_by">Fotografía de Plufow Le Studio en Unsplash</string>
+    <string name="wp_23_plufow_w1_vibi2efa_title">Fondo amarillo, morado y verde azulado desenfocado</string>
+    <string name="wp_23_plufow_w1_vibi2efa_by">Fotografía de Plufow Le Studio en Unsplash</string>
+    <string name="wp_24_plufow_wqoci56_3lo_title">Fondo multicolor desenfocado</string>
+    <string name="wp_24_plufow_wqoci56_3lo_by">Fotografía de Plufow Le Studio en Unsplash</string>
+</resources>
