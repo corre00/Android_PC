@@ -28,7 +28,7 @@ Este documento separa identidad, localización, integración y validación técn
 
 ### Fase 3 — Español de España
 - [x] Establecer español de España como idioma preferido del producto (`PRODUCT_LOCALES := es_ES`).
-- [ ] Completar y revisar las cadenas visibles del launcher, ajustes, escritorio y overlays (se han añadido 18 cadenas de Launcher3, 2 de Settings y 33 de SystemUI).
+- [ ] Completar y revisar las cadenas visibles del launcher, ajustes, escritorio y overlays (se han añadido 18 cadenas de Launcher3, 2 de Settings y 33 de SystemUI; PcTaskManager tiene traducción es-ES preparada).
 - [ ] Revisar textos de inicio, recuperación y documentación. (PcLogin y PcInstaller ya tienen recursos es-ES preparados.)
 - [ ] Evitar que se muestre portugués al usar español; conservar los recursos originales de otros idiomas.
 - [ ] Comprobar que no queden cadenas visibles en inglés cuando sean traducibles.
