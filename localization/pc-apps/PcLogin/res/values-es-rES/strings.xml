@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Inicio de sesión</string>
+    <string name="add_user">Añadir usuario</string>
+    <string name="use_as_guest">Usar como invitado</string>
+    <string name="accessibility">Accesibilidad</string>
+    <string name="screen_reader">Lector de pantalla</string>
+    <!-- Nombre provisional de un usuario añadido desde la pantalla de inicio de sesión. -->
+    <string name="new_user_name">Usuario nuevo</string>
+    <string name="guest_name">Invitado</string>
+    <!-- Se muestra cuando un usuario no tiene nombre. -->
+    <string name="unnamed_user">Usuario</string>
+    <string name="sign_in_as">Iniciar sesión como %1$s</string>
+    <string name="signing_in">Iniciando sesión</string>
+    <string name="sign_in_failed">No se ha podido iniciar sesión. Inténtalo de nuevo.</string>
+    <string name="create_failed">No se ha podido añadir el usuario. Inténtalo de nuevo.</string>
+    <!-- Botón de menú de un usuario, también para lectores de pantalla. -->
+    <string name="user_options">Opciones de %1$s</string>
+    <string name="remove_user">Eliminar usuario</string>
+    <string name="remove_user_title">¿Eliminar a %1$s?</string>
+    <string name="remove_user_blocked_title">No se puede eliminar a %1$s</string>
+    <string name="remove_user_warning">Se eliminarán todas las aplicaciones, archivos y ajustes de este usuario. Esta acción no se puede deshacer.</string>
+    <!-- Administrador que autoriza la eliminación cuando hay más de uno. -->
+    <string name="approving_admin">Administrador que autoriza</string>
+    <string name="admin_pin">PIN de %1$s</string>
+    <string name="admin_password">Contraseña de %1$s</string>
+    <string name="remove">Eliminar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="close">Cerrar</string>
+    <string name="remove_wrong_credential">El PIN o la contraseña no son correctos. Inténtalo de nuevo.</string>
+    <string name="remove_throttled">Demasiados intentos. Inténtalo de nuevo dentro de %1$d segundos.</string>
+    <string name="remove_failed">No se ha podido eliminar el usuario. Inténtalo de nuevo.</string>
+    <string name="remove_blocked_running">Este usuario todavía tiene una sesión iniciada. Cierra primero su sesión.</string>
+    <string name="remove_blocked_last_admin">Este es el único administrador. Primero convierte a otro usuario en administrador.</string>
+    <string name="remove_blocked_protected">No se puede eliminar este usuario de este dispositivo.</string>
+    <string name="remove_blocked_no_approver">Inicia sesión como administrador y elimina este usuario desde Ajustes.</string>
+    <!-- Cuadrícula de usuarios, panel de inicio de sesión y barra de herramientas. -->
+    <string name="choose_account">Elegir una cuenta</string>
+    <string name="session_open">Sesión abierta</string>
+    <string name="add_short">Añadir</string>
+    <string name="temporary_session">Sesión temporal</string>
+    <string name="guest_note">Los archivos y el historial se eliminan al finalizar la sesión.</string>
+    <string name="sign_in">Iniciar sesión</string>
+    <string name="sign_in_as_guest">Entrar como invitado</string>
+    <string name="back">Atrás</string>
+    <string name="continue_sign_in">Continuar</string>
+    <string name="password">Contraseña</string>
+    <string name="pin">PIN</string>
+    <string name="type_password">Introduce tu contraseña</string>
+    <string name="type_pin">Introduce tu PIN</string>
+    <string name="show_password">Mostrar contraseña</string>
+    <string name="hide_password">Ocultar contraseña</string>
+    <string name="wrong_password">La contraseña no es correcta. Inténtalo de nuevo.</string>
+    <string name="wrong_pin">El PIN no es correcto. Inténtalo de nuevo.</string>
+    <string name="sign_in_throttled">Demasiados intentos. Inténtalo de nuevo dentro de %1$d segundos.</string>
+    <string name="caps_lock_on">Bloq Mayús está activado</string>
+    <string name="keyboard_layout">Distribución del teclado</string>
+    <string name="keyboard_layout_current">Distribución del teclado: %1$s</string>
+    <string name="more_layouts">Más distribuciones</string>
+    <string name="keyboard_language">Idioma del teclado</string>
+    <string name="on_screen_keyboard">Teclado en pantalla</string>
+    <string name="magnifier">Lupa</string>
+    <string name="large_text">Texto grande</string>
+    <string name="high_contrast">Alto contraste</string>
+    <string name="accessibility_settings">Ajustes de accesibilidad</string>
+    <string name="power">Energía</string>
+    <string name="suspend">Suspender</string>
+    <string name="restart">Reiniciar</string>
+    <string name="shut_down">Apagar</string>
+    <string name="confirm_restart">¿Reiniciar el ordenador?</string>
+    <string name="confirm_shut_down">¿Apagar el ordenador?</string>
+    <string name="confirm_session_open">La sesión de %1$s está abierta. Se perderán los cambios que no hayas guardado.</string>
+    <string name="confirm_sessions_open">Hay sesiones abiertas. Se perderán los cambios que no hayas guardado.</string>
+    <string name="pin_of">PIN de %1$s</string>
+    <string name="pattern_of">Patrón de %1$s</string>
+    <string name="draw_pattern">Dibuja tu patrón</string>
+    <string name="wrong_pattern">El patrón no es correcto. Inténtalo de nuevo.</string>
+    <string name="delete_digit">Borrar</string>
+    <!-- Para lectores de pantalla: indica cuántos dígitos se han introducido, nunca cuáles. -->
+    <plurals name="pin_digits_typed">
+        <item quantity="one">Se ha introducido %1$d dígito</item>
+        <item quantity="other">Se han introducido %1$d dígitos</item>
+    </plurals>
+</resources>
