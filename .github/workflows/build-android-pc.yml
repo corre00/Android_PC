@@ -89,7 +89,9 @@ jobs:
           mkdir -p .repo/local_manifests
           CONFIG_DIR="$GITHUB_WORKSPACE/android-pc-config"
           test -s "$CONFIG_DIR/local_manifest.xml" || { echo "::error::No se encuentra local_manifest.xml o está vacío en $CONFIG_DIR"; exit 1; }
-          cp "$CONFIG_DIR/local_manifest.xml" .repo/local_manifests/pc.xml
+          git -C "$CONFIG_DIR" show "$GITHUB_SHA:local_manifest.xml" > .repo/local_manifests/pc.xml
+          test -s .repo/local_manifests/pc.xml || { echo "::error::Git no pudo recuperar local_manifest.xml desde el commit $GITHUB_SHA"; exit 1; }
+          echo "Manifiesto recuperado: $(wc -c < .repo/local_manifests/pc.xml) bytes"
           python3 - <<'PY'
           from pathlib import Path
           p = Path(".repo/local_manifests/pc.xml")
