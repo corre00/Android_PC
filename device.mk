@@ -1,4 +1,6 @@
 # Hardware-independent pieces of the PC build. Drivers, HALs and init come in later steps.
+# Additional es-ES resources are staged by localization/apply-localization.sh before the build.
+PRODUCT_PACKAGE_OVERLAYS += device/pc/pc_x86_64/overlay
 PRODUCT_CHARACTERISTICS := desktop
 PRODUCT_USE_DYNAMIC_PARTITION_SIZE := true
 
