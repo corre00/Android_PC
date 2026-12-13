@@ -30,6 +30,8 @@ ANDROID PC es el nombre de trabajo de esta distribución independiente para orde
 - [Identidad visual y guía de marca](docs/BRANDING.md)
 - [Documentación técnica y estado de compatibilidad](#lineageos-240-for-x86_64-pcs)
 - [Actualizaciones del sistema](docs/UPDATES.md)
+- [Hoja de ruta del proyecto](docs/ROADMAP.md)
+- [Personalización de Android](docs/ANDROID-CUSTOMIZATION.md)
 
 ## Créditos y licencias
 
