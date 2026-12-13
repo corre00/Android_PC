@@ -21,7 +21,6 @@ concurrency:
 
 jobs:
   build:
-    # Runner Linux dedicado y persistente. No usar runners alojados estándar.
     runs-on: [self-hosted, linux, x64, android-pc-builder]
     timeout-minutes: 1440
     steps:
@@ -36,16 +35,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo "=== Sistema ==="
           cat /etc/os-release
-          echo "=== Espacio ==="
           df -h
           avail_kb=$(df -Pk "$RUNNER_WORKSPACE" | awk 'NR==2 {print $4}')
           if [ "$avail_kb" -lt 180000000 ]; then
-            echo "::error::Se necesitan al menos 180 GB libres en el volumen de trabajo."
+            echo "::error::Se necesitan al menos 180 GB libres."
             exit 1
           fi
-          echo "=== Memoria ==="
           free -h
           mem_kb=$(awk '/MemTotal/ {print $2}' /proc/meminfo)
           if [ "$mem_kb" -lt 30000000 ]; then
@@ -67,20 +63,7 @@ jobs:
           rustc --version
           cargo --version
 
-      - name: Preparar claves de compilación y shim
-        working-directory: android-pc-config
-        shell: bash
-        run: |
-          set -euo pipefail
-          export PC_SECUREBOOT_KEYS="$HOME/keys"
-          mkdir -p "$PC_SECUREBOOT_KEYS"
-          if [ ! -f "$PC_SECUREBOOT_KEYS/pc-secureboot.key" ] || [ ! -f "$PC_SECUREBOOT_KEYS/pc-secureboot.crt" ]; then
-            device/pc/pc_x86_64/secureboot/make_keys.sh
-          fi
-          device/pc/pc_x86_64/secureboot/fetch_shim.sh
-
-      - name: Sincronizar fuentes completas
-        working-directory: android-pc-config
+      - name: Sincronizar LineageOS y manifiesto ANDROID PC
         shell: bash
         run: |
           set -euo pipefail
@@ -89,19 +72,56 @@ jobs:
           repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs
           mkdir -p .repo/local_manifests
           cp "$RUNNER_WORKSPACE/android-pc-config/local_manifest.xml" .repo/local_manifests/pc.xml
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path(".repo/local_manifests/pc.xml")
+          s = p.read_text()
+          s = s.replace(
+              '<remote name="pc" fetch="https://github.com/mateusseiboth" />',
+              '<remote name="pc" fetch="https://github.com/mateusseiboth" />\n  <remote name="androidpc" fetch="https://github.com/corre00" />'
+          )
+          s = s.replace(
+              '<project path="device/pc/pc_x86_64" name="android_device_pc_x86_64" remote="pc" revision="lineage-24.0" />',
+              '<project path="device/pc/pc_x86_64" name="Android-PC" remote="androidpc" revision="lineage-24.0" />'
+          )
+          if 'name="Android-PC" remote="androidpc"' not in s:
+              raise SystemExit("No se pudo configurar el árbol de dispositivo privado ANDROID PC.")
+          p.write_text(s)
+          PY
           repo sync -c --force-sync --no-clone-bundle --no-tags -j"$(nproc)"
 
-      - name: Aplicar parches y preparar firmware y kernel
-        working-directory: android-pc-config
+      - name: Preparar claves Secure Boot, shim y herramientas Rust
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_WORKSPACE/android-pc-src"
+          export PC_SECUREBOOT_KEYS="$HOME/keys"
+          mkdir -p "$PC_SECUREBOOT_KEYS"
+          if [ ! -f "$PC_SECUREBOOT_KEYS/pc-secureboot.key" ] || [ ! -f "$PC_SECUREBOOT_KEYS/pc-secureboot.crt" ]; then
+            device/pc/pc_x86_64/secureboot/make_keys.sh
+          fi
+          device/pc/pc_x86_64/secureboot/fetch_shim.sh
+          rustup target add x86_64-linux-android i686-linux-android
+          cargo install bindgen-cli cbindgen --locked
+
+      - name: Aplicar parches, preparar firmware y compilar kernel
         shell: bash
         run: |
           set -euo pipefail
           cd "$RUNNER_WORKSPACE/android-pc-src"
           device/pc/pc_x86_64/patches/apply.sh
-          rustup target add x86_64-linux-android i686-linux-android
-          cargo install bindgen-cli cbindgen --locked
           device/pc/pc_x86_64/kernel/stage_firmware.sh
           PC_SECUREBOOT_KEYS="$HOME/keys" device/pc/pc_x86_64/kernel/build_kernel.sh
+
+      - name: Verificar preparación de herramientas Mesa
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_WORKSPACE/android-pc-src"
+          if [ ! -f external/mesa3d/meson-private/coredata.dat ]; then
+            echo "::error::Falta la configuración Meson de Mesa. El runner debe estar preconfigurado según 'Mesa host tools' del README técnico; no se inicia una compilación incompleta."
+            exit 1
+          fi
 
       - name: Compilar imagen Android
         shell: bash
@@ -118,7 +138,7 @@ jobs:
           lunch lineage_pc_x86_64-userdebug
           m systemimage -j"$(nproc)"
 
-      - name: Generar ISO ANDROID PC
+      - name: Generar ISO y SHA-256
         shell: bash
         run: |
           set -euo pipefail
@@ -126,7 +146,7 @@ jobs:
           python3 device/pc/pc_x86_64/iso/build_iso.py "$RUNNER_WORKSPACE/ANDROID-PC-${GITHUB_SHA::12}.iso"
           sha256sum "$RUNNER_WORKSPACE/ANDROID-PC-${GITHUB_SHA::12}.iso" | tee "$RUNNER_WORKSPACE/ANDROID-PC-${GITHUB_SHA::12}.iso.sha256"
 
-      - name: Publicar ISO como artefacto privado de la ejecución
+      - name: Guardar ISO como artefacto de la ejecución
         uses: actions/upload-artifact@v4
         with:
           name: ANDROID-PC-${{ github.sha }}
