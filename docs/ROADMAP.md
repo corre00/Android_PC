@@ -30,10 +30,12 @@ Este documento separa identidad, localización, integración y validación técn
 - [x] Establecer español de España como idioma preferido del producto (`PRODUCT_LOCALES := es_ES`).
 - [ ] Traducir todas las cadenas visibles del launcher, ajustes, escritorio y overlays (primeros recursos de fondos y launcher preparados).
 - [ ] Revisar textos de inicio, instalador, recuperación y documentación.
-- [ ] Eliminar traducciones portuguesas usadas por error y evitar mezclas de idiomas.
+- [ ] Evitar que se muestre portugués al usar español; conservar los recursos originales de otros idiomas.
 - [ ] Comprobar que no queden cadenas visibles en inglés cuando sean traducibles.
 - [ ] Mantener nombres técnicos, identificadores, marcas y licencias originales.
 - [ ] Revisar longitud de cadenas y formatos para evitar cortes o fallos de interfaz.
+- [x] Guardar un punto de recuperación de la fase inicial en `respaldo/espanol-inicial-2026-12-13`.
+- [x] Documentar dónde están los recursos españoles y cómo se integrarán.
 
 ### Fase 4 — Independizar la interfaz PC
 - [x] Identificar el repositorio upstream `mateusseiboth/android_vendor_pc_ui`.
