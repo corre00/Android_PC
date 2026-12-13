@@ -5,7 +5,8 @@ Este directorio contiene recursos españoles preparados para integrarse en la di
 ## Aplicaciones PC
 
 - `pc-apps/PcLogin/res/values-es-rES/strings.xml`: traducción de la pantalla de inicio de sesión.
-- `pc-apps/PcInstaller/res/values-es-rES/strings.xml`: traducción del instalador, actualizaciones, gestión del arranque y operaciones de disco.\n- `pc-apps/PcTaskManager/res/values-es-rES/strings.xml`: traducción del administrador de tareas, procesos, rendimiento, usuarios y servicios.
+- `pc-apps/PcInstaller/res/values-es-rES/strings.xml`: traducción del instalador, actualizaciones, gestión del arranque y operaciones de disco.
+- `pc-apps/PcTaskManager/res/values-es-rES/strings.xml`: traducción del administrador de tareas, procesos, rendimiento, usuarios y servicios.
 
 ## Interfaz PC compartida
 
