@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 420" role="img" aria-labelledby="title desc">
+  <title id="title">ANDROID PC — Android para ordenadores</title>
+  <desc id="desc">Banner tecnológico azul oscuro con monitor, portátil y marca ANDROID PC.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#030812"/>
+      <stop offset=".55" stop-color="#071a32"/>
+      <stop offset="1" stop-color="#020711"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00eaff"/>
+      <stop offset="1" stop-color="#087bff"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#087bff" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#087bff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1500" height="420" fill="url(#bg)"/>
+  <ellipse cx="750" cy="410" rx="720" ry="180" fill="url(#glow)"/>
+  <g opacity=".35" stroke="#087bff" fill="none">
+    <path d="M0 330H1500M0 360H1500M0 390H1500" />
+    <path d="M150 420 450 250M350 420 560 250M1150 420 940 250M1350 420 1050 250"/>
+  </g>
+  <g transform="translate(70 115)">
+    <rect x="0" y="0" width="270" height="175" rx="15" fill="#071525" stroke="#42bfff" stroke-width="8"/>
+    <rect x="17" y="17" width="236" height="139" rx="7" fill="#0b2947"/>
+    <path d="M90 178v35m90-35v35m-125 9h160" stroke="#b8d9f7" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="135" cy="86" r="43" fill="#9bea22"/>
+    <path d="M107 67 95 50m68 17 12-17" stroke="#9bea22" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="121" cy="84" r="6" fill="#071525"/><circle cx="149" cy="84" r="6" fill="#071525"/>
+  </g>
+  <g transform="translate(1190 135)">
+    <path d="M0 150 45 0h210l45 150Z" fill="#071525" stroke="#42bfff" stroke-width="8"/>
+    <path d="M25 133 61 19h178l36 114Z" fill="#0b2947"/>
+    <path d="M-25 164h350l-28 25H3Z" fill="#a9c8e5" stroke="#42bfff" stroke-width="5"/>
+  </g>
+  <g text-anchor="middle" font-family="Arial,Helvetica,sans-serif">
+    <text x="750" y="174" font-size="94" font-weight="800" fill="#f4f8ff" letter-spacing="3">ANDROID <tspan fill="#00d9f5">PC</tspan></text>
+    <text x="750" y="225" font-size=" thirty" font-size="34" fill="#dcecff">Sistema Android para ordenadores</text>
+    <path d="M450 260H1050" stroke="url(#cyan)" stroke-width="4"/>
+    <text x="750" y="310" font-size="25" fill="#a9dfff" letter-spacing="2">x86_64   •   LINEAGEOS 24.0   •   PROYECTO INDEPENDIENTE</text>
+    <text x="750" y="355" font-size="18" fill="#6dbde8">IDENTIDAD PROPIA · PERSONALIZACIÓN · COMPATIBILIDAD EN DESARROLLO</text>
+  </g>
+  <path d="M0 414H1500" stroke="url(#cyan)" stroke-width="6"/>
+</svg>
