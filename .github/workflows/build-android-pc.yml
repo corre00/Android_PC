@@ -36,10 +36,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \\
-            repo git git-lfs python3 openjdk-21-jdk meson rustup \\
-            grub-efi-amd64-bin sbsigntool openssl xorriso mtools dosfstools \\
-            curl rpm2cpio cpio build-essential pkg-config
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y repo git git-lfs python3 openjdk-21-jdk meson rustup grub-efi-amd64-bin sbsigntool openssl xorriso mtools dosfstools curl rpm2cpio cpio build-essential pkg-config
           if ! command -v rustup >/dev/null 2>&1; then
             curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
           fi
