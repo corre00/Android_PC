@@ -28,10 +28,10 @@ Este documento separa el trabajo visual del trabajo de integración y validació
 - [x] Diseñar un fondo de escritorio original ANDROID PC en SVG.
 
 ### Fase 2 — Auditoría de fuentes
-- [ ] Revisar el manifiesto completo y los repositorios externos requeridos.
-- [ ] Identificar dónde se definen realmente el launcher, los fondos, iconos y recursos de interfaz.
-- [ ] Identificar el flujo de arranque: `pc-prepare`, `pc-bootlog` y recursos del framework.
-- [ ] Documentar las licencias y procedencia de cada recurso gráfico.
+- [x] Revisar el manifiesto completo y localizar el repositorio externo de interfaz PC.
+- [x] Identificar dónde se definen realmente el launcher, los fondos y los overlays de interfaz.
+- [x] Identificar el flujo de arranque: `pc-prepare`, `pc-bootlog` y recursos del framework.
+- [x] Documentar las licencias y procedencia de los fondos actuales de `vendor/pc/ui`.
 
 ### Fase 3 — Personalización visual del sistema
 - [ ] Diseñar fondos de escritorio ANDROID PC.
@@ -60,3 +60,8 @@ Este documento separa el trabajo visual del trabajo de integración y validació
 3. No reemplazar recursos de arranque sin verificar su función y formato.
 4. No eliminar créditos, licencias ni avisos heredados.
 5. No declarar compatibilidad ni estabilidad sin pruebas reproducibles.
+
+
+## Auditoría de interfaz PC
+
+La auditoría inicial de `vendor/pc/ui` está documentada en [AUDITORIA-UI-PC.md](AUDITORIA-UI-PC.md). El siguiente trabajo requiere crear una copia propia de ese repositorio externo y modificar el manifiesto para apuntar a ella. No se ha hecho todavía.
