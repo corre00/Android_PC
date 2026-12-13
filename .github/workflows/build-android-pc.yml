@@ -31,6 +31,25 @@ jobs:
           path: android-pc-config
           persist-credentials: false
 
+      - name: Instalar herramientas base en Ubuntu
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \\
+            repo git git-lfs python3 openjdk-21-jdk meson rustup \\
+            grub-efi-amd64-bin sbsigntool openssl xorriso mtools dosfstools \\
+            curl rpm2cpio cpio build-essential pkg-config
+          if ! command -v rustup >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+          fi
+          source "$HOME/.cargo/env"
+          rustup default stable
+          rustup component add rust-src
+          if command -v grub-mkimage >/dev/null 2>&1 && ! command -v grub2-mkimage >/dev/null 2>&1; then
+            sudo ln -sf "$(command -v grub-mkimage)" /usr/local/bin/grub2-mkimage
+          fi
+
       - name: Comprobar capacidad y herramientas del runner
         shell: bash
         run: |
