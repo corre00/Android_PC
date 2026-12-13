@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_folder_creation">Crear carpeta</string>
+    <string name="work_profile_edu_section">ⓘ</string>
+    <string name="work_profile_scheduler_intent">Las aplicaciones del perfil de trabajo están en pausa</string>
+    <string name="topic_category_games">Juegos</string>
+    <string name="topic_category_audio">Audio</string>
+    <string name="topic_category_video">Vídeo</string>
+    <string name="topic_category_image">Imagen</string>
+    <string name="topic_category_social">Redes sociales</string>
+    <string name="topic_category_news">Noticias</string>
+    <string name="topic_category_maps">Mapas</string>
+    <string name="topic_category_productivity">Productividad</string>
+    <string name="topic_category_accessibility">Accesibilidad</string>
+    <string name="topic_category_most_used">Más utilizadas</string>
+    <string name="topic_category_other">Otras</string>
+    <string name="workspace_functions_app_display_description">[PLACEHOLDER] Herramienta para gestionar el espacio de trabajo</string>
+    <string name="folder_creator_title">Crear carpeta(s)</string>
+    <string name="folder_creator_add">Añadir</string>
+    <string name="folder_creator_cancel">Cancelar</string>
+</resources>
