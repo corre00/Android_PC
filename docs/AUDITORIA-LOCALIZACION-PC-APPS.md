@@ -52,7 +52,7 @@ Se comprobó que todas las claves añadidas existen en los recursos base corresp
 
 Framework también contiene una traducción regional `values-es-rES`; queda revisar sus recursos PC específicos y los componentes restantes del sistema.
 
-## Criterio de integración
+## PcTaskManager\n\n- Repositorio: `mateusseiboth/android_packages_apps_PcTaskManager`, rama `lineage-24.0`.\n- Los recursos base revisados están en inglés.\n- Traducción completa preparada en `localization/pc-apps/PcTaskManager/res/values-es-rES/strings.xml`.\n- Incluye procesos, rendimiento de CPU/GPU, memoria, disco, red, historial de aplicaciones, inicio, usuarios, detalles y servicios.\n- Pendiente comparar automáticamente todas las claves y marcadores, validar XML con herramientas Android e integrar en el árbol de compilación.\n\n## Criterio de integración
 
 Los recursos preparados son una capa de localización independiente. No se modificarán los originales del proveedor ni se cambiará `local_manifest.xml` hasta disponer de una copia privada propia del proveedor, verificada en GitHub.
 
@@ -68,5 +68,5 @@ La ausencia de un directorio español se ha comprobado en PcLogin y PcInstaller.
 - [ ] Verificar marcadores de formato y estructura XML con herramientas de compilación Android.
 - [x] Auditar recursos españoles existentes de Launcher3, Settings y SystemUI.
 - [x] Añadir las cadenas PC que faltaban en esos tres componentes.
-- [ ] Auditar las cadenas específicas de PC en Framework y los demás componentes.
+- [x] Preparar traducción es-ES de PcTaskManager.\n- [ ] Auditar las cadenas específicas de PC en Framework y los demás componentes.
 - [ ] Integrar en una copia propia del proveedor y compilar para validar.
