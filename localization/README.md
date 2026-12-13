@@ -1,24 +1,31 @@
 # Recursos de localización — ANDROID PC
 
-Este directorio contiene recursos españoles preparados para integrarse en la copia propia de `vendor/pc/ui`.
+Este directorio contiene recursos españoles preparados para integrarse en la distribución ANDROID PC.
 
-## Recursos preparados
+## Aplicaciones PC
+
+- `pc-apps/PcLogin/res/values-es-rES/strings.xml`: traducción de la pantalla de inicio de sesión.
+- `pc-apps/PcInstaller/res/values-es-rES/strings.xml`: traducción del instalador, actualizaciones, gestión del arranque y operaciones de disco.
+
+## Interfaz PC compartida
 
 - `vendor-pc-ui/overlay/PcDesktopLauncherOverlay/res/values-es-rES/strings.xml`: texto del botón para cambiar el fondo.
 - `vendor-pc-ui/wallpapers/res/values-es-rES/strings.xml`: nombres de los fondos y créditos fotográficos.
 
-## Integración prevista
+## Estado de integración
 
-Cuando exista la copia privada del repositorio de interfaz, estos archivos se incorporarán en las rutas equivalentes bajo `vendor/pc/ui`. No se deben copiar a ciegas sobre los recursos base: los archivos regionales `values-es-rES` complementan los valores por defecto y conservan las traducciones de otros idiomas.
+Estos recursos están versionados en este proyecto, pero todavía no forman parte del árbol que compila Android. Los recursos de `pc-apps` deberán integrarse en los repositorios de cada aplicación; los recursos `vendor-pc-ui`, en la copia propia del proveedor.
 
-El manifiesto de Android aún apunta al repositorio externo original. Por tanto, estos recursos están versionados en este proyecto, pero todavía no forman parte del árbol que compila Android.
+No se debe cambiar `local_manifest.xml` hasta que exista y esté verificada la copia privada de `android_vendor_pc_ui`. Tampoco deben sobrescribirse los recursos base: `values-es-rES` complementa los valores predeterminados y conserva otros idiomas.
 
-## Elementos que no deben traducirse
+## Criterios
 
-- Nombres de paquetes, módulos Soong, claves de recursos y atributos XML.
-- Identificadores internos, rutas, comandos y propiedades.
-- Nombres de autores, marcas, licencias y enlaces de atribución.
+- Mantener exactamente las claves XML, marcadores de formato, plurales y tipos de recurso.
+- No traducir nombres de paquetes, módulos Soong, identificadores, rutas, comandos ni propiedades.
+- Conservar nombres de autores, marcas, licencias y enlaces de atribución.
+- Revisar especialmente las advertencias de borrado, formateo, cifrado y arranque.
+- No afirmar que una traducción está integrada o probada hasta compilar y verificar la aplicación.
 
 ## Cobertura pendiente
 
-La interfaz PC utiliza principalmente recursos de Framework, Launcher3, Settings y SystemUI. La mayoría de sus textos proceden de los proyectos Android/LineageOS y no de los overlays de este proveedor. La traducción completa requiere revisar los recursos españoles de esos componentes en la revisión exacta de Android 17 utilizada por esta rama y localizar únicamente las cadenas que realmente aparezcan sin traducción en pantalla.
+La interfaz completa también utiliza recursos de Framework, Launcher3, Settings y SystemUI. Hay que revisar las traducciones españolas ya existentes en las revisiones exactas del manifiesto y añadir únicamente las cadenas que falten o sean incorrectas.
