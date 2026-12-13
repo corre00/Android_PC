@@ -15,7 +15,7 @@ Este directorio contiene recursos españoles preparados para integrarse en la di
 
 ## Estado de integración
 
-Estos recursos están versionados en este proyecto, pero todavía no forman parte del árbol que compila Android. Los recursos de `pc-apps` deberán integrarse en los repositorios de cada aplicación; los recursos `vendor-pc-ui`, en la copia propia del proveedor.
+Los recursos de `pc-apps` están versionados aquí y ya disponen de un mecanismo de integración por overlays: ejecutar `bash device/pc/pc_x86_64/localization/apply-localization.sh` desde la raíz del árbol Android antes de compilar. El producto incorpora `device/pc/pc_x86_64/overlay` mediante `PRODUCT_PACKAGE_OVERLAYS`. La integración aún debe validarse con una compilación real. Los recursos `vendor-pc-ui` siguen pendientes de integrar en una copia propia del proveedor.
 
 No se debe cambiar `local_manifest.xml` hasta que exista y esté verificada la copia privada de `android_vendor_pc_ui`. Tampoco deben sobrescribirse los recursos base: `values-es-rES` complementa los valores predeterminados y conserva otros idiomas.
 
