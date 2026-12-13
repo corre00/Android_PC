@@ -15,7 +15,7 @@ PRODUCT_MODEL := ANDROID PC
 PRODUCT_MANUFACTURER := ANDROID PC
 
 # Idioma preferido del producto: español de España.
-PRODUCT_LOCALES := es-ES
+PRODUCT_LOCALES := es_ES
 
 # Local-only additions for personal test builds (never published); skipped when the folder is absent.
 $(call inherit-product-if-exists, vendor/gbos-local/gbos_local.mk)
