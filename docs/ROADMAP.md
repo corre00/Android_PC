@@ -27,8 +27,8 @@ Este documento separa identidad, localización, integración y validación técn
 - [x] Auditar estructura de traducciones del repositorio de interfaz.
 
 ### Fase 3 — Español de España
-- [ ] Establecer español de España (`es-ES` / recursos Android `values-es-rES`) como idioma principal.
-- [ ] Traducir cadenas propias de ANDROID PC, launcher, ajustes, escritorio y overlays.
+- [x] Establecer español de España como idioma preferido del producto (`PRODUCT_LOCALES := es_ES`).
+- [ ] Traducir todas las cadenas visibles del launcher, ajustes, escritorio y overlays (primeros recursos de fondos y launcher preparados).
 - [ ] Revisar textos de inicio, instalador, recuperación y documentación.
 - [ ] Eliminar traducciones portuguesas usadas por error y evitar mezclas de idiomas.
 - [ ] Comprobar que no queden cadenas visibles en inglés cuando sean traducibles.
