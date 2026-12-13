@@ -25,6 +25,7 @@ Este documento separa el trabajo visual del trabajo de integración y validació
 - [x] Crear una rama privada de referencia de esta etapa.
 - [ ] Configurar avatar, descripción y temas del repositorio desde GitHub.
 - [ ] Crear una imagen social/portada para GitHub.
+- [x] Diseñar un fondo de escritorio original ANDROID PC en SVG.
 
 ### Fase 2 — Auditoría de fuentes
 - [ ] Revisar el manifiesto completo y los repositorios externos requeridos.
