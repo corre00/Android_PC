@@ -1,3 +1,48 @@
+# ANDROID PC
+
+<p align="center">
+  <img src="branding/banner.svg" alt="ANDROID PC — Android para ordenadores x86_64" width="100%">
+</p>
+
+<p align="center">
+  <strong>Un proyecto independiente para llevar Android al ordenador.</strong><br>
+  Basado en el árbol de dispositivo x86_64 de LineageOS 24.0.
+</p>
+
+<p align="center">
+  <img src="branding/logo.svg" alt="Logotipo ANDROID PC" width="120">
+</p>
+
+> **Estado del proyecto:** personalización en desarrollo. Esta copia conserva el código, el historial y los créditos del proyecto de origen. La identidad ANDROID PC no implica que se haya creado una distribución compilada o probada todavía.
+
+## Identidad del proyecto
+
+ANDROID PC es el nombre de trabajo de esta distribución independiente para ordenadores x86_64. El objetivo es desarrollar una experiencia de Android para PC con identidad visual propia, documentación en español y mejoras verificadas de compatibilidad.
+
+- **Plataforma objetivo:** PC x86_64.
+- **Base técnica actual:** LineageOS 24.0 / Android 17, según el árbol de dispositivo de origen.
+- **Arranque e instalación:** consultar la documentación técnica original antes de realizar cambios.
+- **Personalización:** identidad visual, documentación y, progresivamente, componentes del sistema.
+- **Estado:** experimental; la compatibilidad depende del hardware y debe validarse equipo por equipo.
+
+## Documentación de ANDROID PC
+
+- [Identidad visual y guía de marca](docs/BRANDING.md)
+- [Documentación técnica y estado de compatibilidad](#lineageos-240-for-x86_64-pcs)
+- [Actualizaciones del sistema](docs/UPDATES.md)
+
+## Créditos y licencias
+
+Este proyecto parte del trabajo previo de los autores y colaboradores del árbol de dispositivo x86_64 y de LineageOS/AOSP. Se mantienen los avisos de copyright y las licencias originales. ANDROID PC es una personalización independiente y no está afiliada ni respaldada por Google, Android ni LineageOS.
+
+---
+
+## Documentación técnica heredada
+
+La documentación técnica original se conserva a continuación para no perder instrucciones, referencias, pruebas de hardware ni atribuciones del proyecto de origen.
+
+---
+
 # LineageOS 24.0 for x86_64 PCs
 
 Device tree for `lineage_pc_x86_64`: LineageOS (Android 17) on ordinary PCs, installed into a folder on
