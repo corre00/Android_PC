@@ -1,0 +1,137 @@
+name: ANDROID PC — compilación completa
+
+on:
+  workflow_dispatch:
+    inputs:
+      clean_build:
+        description: "Borrar out/ antes de compilar (compilación más larga)"
+        required: true
+        type: boolean
+        default: false
+  push:
+    branches:
+      - "ci/android-pc-full-build"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-pc-full-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # Runner Linux dedicado y persistente. No usar runners alojados estándar.
+    runs-on: [self-hosted, linux, x64, android-pc-builder]
+    timeout-minutes: 1440
+    steps:
+      - name: Obtener configuración ANDROID PC
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: android-pc-config
+          persist-credentials: false
+
+      - name: Comprobar capacidad y herramientas del runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "=== Sistema ==="
+          cat /etc/os-release
+          echo "=== Espacio ==="
+          df -h
+          avail_kb=$(df -Pk "$RUNNER_WORKSPACE" | awk 'NR==2 {print $4}')
+          if [ "$avail_kb" -lt 180000000 ]; then
+            echo "::error::Se necesitan al menos 180 GB libres en el volumen de trabajo."
+            exit 1
+          fi
+          echo "=== Memoria ==="
+          free -h
+          mem_kb=$(awk '/MemTotal/ {print $2}' /proc/meminfo)
+          if [ "$mem_kb" -lt 30000000 ]; then
+            echo "::error::Se necesitan al menos 30 GiB de RAM."
+            exit 1
+          fi
+          required=(repo git git-lfs python3 java meson rustup cargo grub2-mkimage sbsign sbverify openssl xorriso mcopy mkfs.vfat curl rpm2cpio cpio)
+          missing=()
+          for cmd in "${required[@]}"; do
+            command -v "$cmd" >/dev/null 2>&1 || missing+=("$cmd")
+          done
+          if [ "${#missing[@]}" -ne 0 ]; then
+            printf '::error::Faltan herramientas: %s\n' "${missing[*]}"
+            exit 1
+          fi
+          java -version
+          repo version
+          meson --version
+          rustc --version
+          cargo --version
+
+      - name: Preparar claves de compilación y shim
+        working-directory: android-pc-config
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PC_SECUREBOOT_KEYS="$HOME/keys"
+          mkdir -p "$PC_SECUREBOOT_KEYS"
+          if [ ! -f "$PC_SECUREBOOT_KEYS/pc-secureboot.key" ] || [ ! -f "$PC_SECUREBOOT_KEYS/pc-secureboot.crt" ]; then
+            device/pc/pc_x86_64/secureboot/make_keys.sh
+          fi
+          device/pc/pc_x86_64/secureboot/fetch_shim.sh
+
+      - name: Sincronizar fuentes completas
+        working-directory: android-pc-config
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_WORKSPACE/android-pc-src"
+          cd "$RUNNER_WORKSPACE/android-pc-src"
+          repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs
+          mkdir -p .repo/local_manifests
+          cp "$RUNNER_WORKSPACE/android-pc-config/local_manifest.xml" .repo/local_manifests/pc.xml
+          repo sync -c --force-sync --no-clone-bundle --no-tags -j"$(nproc)"
+
+      - name: Aplicar parches y preparar firmware y kernel
+        working-directory: android-pc-config
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_WORKSPACE/android-pc-src"
+          device/pc/pc_x86_64/patches/apply.sh
+          rustup target add x86_64-linux-android i686-linux-android
+          cargo install bindgen-cli cbindgen --locked
+          device/pc/pc_x86_64/kernel/stage_firmware.sh
+          PC_SECUREBOOT_KEYS="$HOME/keys" device/pc/pc_x86_64/kernel/build_kernel.sh
+
+      - name: Compilar imagen Android
+        shell: bash
+        env:
+          GOGC: "50"
+          GOMEMLIMIT: "28GiB"
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_WORKSPACE/android-pc-src"
+          if [ "${{ inputs.clean_build }}" = "true" ]; then
+            rm -rf out
+          fi
+          source build/envsetup.sh
+          lunch lineage_pc_x86_64-userdebug
+          m systemimage -j"$(nproc)"
+
+      - name: Generar ISO ANDROID PC
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_WORKSPACE/android-pc-src"
+          python3 device/pc/pc_x86_64/iso/build_iso.py "$RUNNER_WORKSPACE/ANDROID-PC-${GITHUB_SHA::12}.iso"
+          sha256sum "$RUNNER_WORKSPACE/ANDROID-PC-${GITHUB_SHA::12}.iso" | tee "$RUNNER_WORKSPACE/ANDROID-PC-${GITHUB_SHA::12}.iso.sha256"
+
+      - name: Publicar ISO como artefacto privado de la ejecución
+        uses: actions/upload-artifact@v4
+        with:
+          name: ANDROID-PC-${{ github.sha }}
+          path: |
+            ${{ runner.workspace }}/ANDROID-PC-*.iso
+            ${{ runner.workspace }}/ANDROID-PC-*.iso.sha256
+          if-no-files-found: error
+          retention-days: 7
