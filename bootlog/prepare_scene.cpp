@@ -20,8 +20,9 @@ constexpr double kFloat = 5, kFloatSeconds = 4.2;
 constexpr double kRingSeconds = 1.6, kLightSeconds = 2.4;
 constexpr double kPi = 3.14159265358979323846;
 
-constexpr Rgb kTop = {24, 12, 52}, kBottom = {9, 4, 22}, kGlow = {92, 48, 190};
-constexpr Rgb kPurple = {150, 92, 255}, kOrange = {250, 150, 45}, kTrack = {44, 26, 92};
+// ANDROID PC palette: deep navy background, electric-blue glow, cyan-to-lime progress ring.
+constexpr Rgb kTop = {5, 18, 35}, kBottom = {2, 6, 14}, kGlow = {0, 105, 190};
+constexpr Rgb kPurple = {0, 220, 245}, kOrange = {155, 234, 34}, kTrack = {10, 42, 68};
 
 uint8_t toByte(double value) { return static_cast<uint8_t>(std::clamp(value, 0.0, 255.0) + 0.5 > 255 ? 255 : std::clamp(value, 0.0, 255.0) + 0.5); }
 
