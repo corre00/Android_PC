@@ -87,7 +87,9 @@ jobs:
           cd "$RUNNER_WORKSPACE/android-pc-src"
           repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs
           mkdir -p .repo/local_manifests
-          git -C "$GITHUB_WORKSPACE/android-pc-config" show HEAD:local_manifest.xml > .repo/local_manifests/pc.xml
+          CONFIG_DIR="$GITHUB_WORKSPACE/android-pc-config"
+          test -s "$CONFIG_DIR/local_manifest.xml" || { echo "::error::No se encuentra local_manifest.xml o está vacío en $CONFIG_DIR"; exit 1; }
+          cp "$CONFIG_DIR/local_manifest.xml" .repo/local_manifests/pc.xml
           python3 - <<'PY'
           from pathlib import Path
           p = Path(".repo/local_manifests/pc.xml")
