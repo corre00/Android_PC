@@ -19,6 +19,18 @@ La documentación de origen advierte que en máquinas con 32 GB de RAM Soong pue
 
 Las claves de Secure Boot y de firma de Chromium deben generarse y conservarse fuera del árbol Git. No se deben subir al repositorio ni compartir en artefactos públicos. La pérdida de la clave de firma de Chromium impediría actualizar instalaciones que usen esa misma firma.
 
+## Preparación de la localización ANDROID PC
+
+Antes de ejecutar `lunch` y la compilación, desde la raíz del árbol Android:
+
+```sh
+bash device/pc/pc_x86_64/localization/apply-localization.sh
+```
+
+El script copia las traducciones es-ES mantenidas en este repositorio a los overlays de Launcher3, PcDiagnostics, PcFiles, PcInstaller, PcLogin, PcTaskManager, Settings y SystemUI. El producto incluye esa carpeta mediante `PRODUCT_PACKAGE_OVERLAYS`. Los recursos originales de los proyectos upstream no se sobrescriben.
+
+La preparación de overlays no demuestra por sí sola que todas las cadenas visibles estén traducidas; eso requiere compilar y revisar el sistema en ejecución.
+
 ## Secuencia de compilación documentada
 
 Desde la raíz del árbol de fuentes, una vez sincronizado y preparado:
