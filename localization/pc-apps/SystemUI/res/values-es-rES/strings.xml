@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_linux_tray_overflow">Más iconos de la bandeja del sistema</string>
+    <string name="desktop_status_bar_more_notifications">+%1$d</string>
+    <string name="phone_hub_battery">%1$d%%</string>
+    <string name="phone_hub_settings">Ajustes</string>
+    <string name="phone_hub_disconnected">Desconectado</string>
+    <string name="phone_hub_disconnected_hint">Abre CapivaConnect en tu teléfono y conéctalo a la misma red que este ordenador.</string>
+    <string name="phone_hub_connecting">Conectando con CapivaConnect…</string>
+    <string name="phone_hub_install_title">Conecta tu teléfono</string>
+    <string name="phone_hub_install_text">Instala CapivaConnect en tu teléfono y ábrelo conectado a la misma red.</string>
+    <string name="phone_hub_qr_description">Código QR para instalar CapivaConnect en tu teléfono</string>
+    <string name="phone_hub_call_ringing">Llamada de %1$s</string>
+    <string name="phone_hub_call_talking">Llamada en curso con %1$s</string>
+    <string name="phone_hub_answer">Responder</string>
+    <string name="phone_hub_decline">Rechazar</string>
+    <string name="phone_hub_silence">Silenciar</string>
+    <string name="phone_hub_hang_up">Colgar</string>
+    <string name="phone_hub_play">Reproducir</string>
+    <string name="phone_hub_pause">Pausar</string>
+    <string name="phone_hub_next">Siguiente</string>
+    <string name="phone_hub_previous">Anterior</string>
+    <string name="phone_hub_photos">Fotos recientes</string>
+    <string name="phone_hub_save_photo">Guardar</string>
+    <string name="phone_hub_notifications">Notificaciones</string>
+    <string name="phone_hub_dismiss">Descartar</string>
+    <string name="phone_hub_reply">Responder</string>
+    <string name="phone_hub_reply_hint">Escribe una respuesta</string>
+    <string name="phone_hub_send">Enviar</string>
+    <string name="phone_hub_ring">Hacer sonar el teléfono</string>
+    <string name="phone_hub_send_files">Enviar archivos</string>
+    <string name="phone_hub_send_clipboard">Enviar texto copiado</string>
+    <string name="phone_hub_open_link">Abrir el último enlace</string>
+    <string name="phone_hub_messages">Mensajes</string>
+    <string name="phone_hub_messages_all">Ver todos</string>
+</resources>
