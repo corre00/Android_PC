@@ -83,15 +83,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          CONFIG_DIR="$GITHUB_WORKSPACE/android-pc-config"
+          SOURCE_MANIFEST="$CONFIG_DIR/local_manifest.xml"
+          test -s "$SOURCE_MANIFEST" || { echo "::error::No se encuentra local_manifest.xml o está vacío en $CONFIG_DIR"; exit 1; }
+          echo "Manifiesto fuente: $(wc -c < "$SOURCE_MANIFEST") bytes"
+          rm -rf "$RUNNER_WORKSPACE/android-pc-src"
           mkdir -p "$RUNNER_WORKSPACE/android-pc-src"
           cd "$RUNNER_WORKSPACE/android-pc-src"
           repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs
+          test -s .repo/manifests/default.xml || { echo "::error::repo init no creó el manifiesto base de LineageOS"; exit 1; }
           mkdir -p .repo/local_manifests
-          CONFIG_DIR="$GITHUB_WORKSPACE/android-pc-config"
-          test -s "$CONFIG_DIR/local_manifest.xml" || { echo "::error::No se encuentra local_manifest.xml o está vacío en $CONFIG_DIR"; exit 1; }
-          git -C "$CONFIG_DIR" show "$GITHUB_SHA:local_manifest.xml" > .repo/local_manifests/pc.xml
-          test -s .repo/local_manifests/pc.xml || { echo "::error::Git no pudo recuperar local_manifest.xml desde el commit $GITHUB_SHA"; exit 1; }
-          echo "Manifiesto recuperado: $(wc -c < .repo/local_manifests/pc.xml) bytes"
+          cp "$SOURCE_MANIFEST" .repo/local_manifests/pc.xml
+          test -s .repo/local_manifests/pc.xml || { echo "::error::No se pudo copiar el manifiesto local"; exit 1; }
+          echo "Manifiesto local copiado: $(wc -c < .repo/local_manifests/pc.xml) bytes"
           python3 - <<'PY'
           from pathlib import Path
           p = Path(".repo/local_manifests/pc.xml")
@@ -106,6 +110,8 @@ jobs:
           )
           if 'name="Android-PC" remote="androidpc"' not in s:
               raise SystemExit("No se pudo configurar el árbol de dispositivo privado ANDROID PC.")
+          import xml.etree.ElementTree as ET
+          ET.fromstring(s)
           p.write_text(s)
           PY
           repo sync -c --force-sync --no-clone-bundle --no-tags -j2
