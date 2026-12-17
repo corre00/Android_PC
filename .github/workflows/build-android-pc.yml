@@ -8,9 +8,6 @@ on:
         required: true
         type: boolean
         default: false
-  push:
-    branches:
-      - "ci/android-pc-full-build"
 
 permissions:
   contents: read
@@ -36,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y repo git git-lfs python3 openjdk-21-jdk meson rustup grub-efi-amd64-bin sbsigntool openssl xorriso mtools dosfstools curl rpm2cpio cpio build-essential pkg-config
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y repo git git-lfs python3 python3-mako openjdk-21-jdk meson rustup grub-efi-amd64-bin sbsigntool openssl xorriso mtools dosfstools curl rpm2cpio cpio build-essential pkg-config bison flex zlib1g-dev libzstd-dev libexpat1-dev clang-22 llvm-22 llvm-22-dev libclc-22-dev libllvmspirvlib-22-dev llvm-spirv-22 spirv-tools-dev
           if ! command -v rustup >/dev/null 2>&1; then
             curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
           fi
@@ -139,15 +136,47 @@ jobs:
           device/pc/pc_x86_64/kernel/stage_firmware.sh
           PC_SECUREBOOT_KEYS="$HOME/keys" device/pc/pc_x86_64/kernel/build_kernel.sh
 
-      - name: Verificar preparación de herramientas Mesa
+      - name: Construir herramientas host de Mesa (LLVM 22)
         shell: bash
         run: |
           set -euo pipefail
           cd "$RUNNER_WORKSPACE/android-pc-src"
-          if [ ! -f external/mesa3d/meson-private/coredata.dat ]; then
-            echo "::error::Falta la configuración Meson de Mesa. El runner debe estar preconfigurado según 'Mesa host tools' del README técnico; no se inicia una compilación incompleta."
-            exit 1
-          fi
+          export PATH="$HOME/.cargo/bin:$PATH"
+          llvm-config-22 --version
+          test "$(llvm-config-22 --version | cut -d. -f1)" = "22"
+          test -d external/mesa3d
+          MESA_BUILD="$RUNNER_WORKSPACE/mesa-host-build"
+          rm -rf "$MESA_BUILD"
+          meson setup "$MESA_BUILD" external/mesa3d \
+            --prefix=/usr/local \
+            --buildtype=release \
+            -Dplatforms= \
+            -Dgallium-drivers= \
+            -Dvulkan-drivers= \
+            -Dllvm=enabled \
+            -Dshared-llvm=enabled \
+            -Dmesa-clc=enabled \
+            -Dinstall-mesa-clc=true \
+            -Dspirv-tools=enabled \
+            -Dopengl=false \
+            -Degl=disabled \
+            -Dgbm=disabled \
+            -Dglx=disabled \
+            -Dgles1=disabled \
+            -Dgles2=disabled \
+            -Dvalgrind=disabled \
+            -Dbuild-tests=false
+          meson compile -C "$MESA_BUILD" -j2 mesa_clc vtn_bindgen2
+          mkdir -p prebuilts/mesa-build-deps
+          MESA_CLC="$(find "$MESA_BUILD" -type f -name mesa_clc -perm /111 -print -quit)"
+          VTN_BINDGEN2="$(find "$MESA_BUILD" -type f -name vtn_bindgen2 -perm /111 -print -quit)"
+          test -n "$MESA_CLC" && test -n "$VTN_BINDGEN2"
+          install -m 0755 "$MESA_CLC" prebuilts/mesa-build-deps/mesa_clc
+          install -m 0755 "$VTN_BINDGEN2" prebuilts/mesa-build-deps/vtn_bindgen2
+          test -x prebuilts/mesa-build-deps/mesa_clc
+          test -x prebuilts/mesa-build-deps/vtn_bindgen2
+          echo "Herramientas Mesa verificadas:"
+          ls -lh prebuilts/mesa-build-deps/mesa_clc prebuilts/mesa-build-deps/vtn_bindgen2
 
       - name: Compilar imagen Android
         shell: bash
