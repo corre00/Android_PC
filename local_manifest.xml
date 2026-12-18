@@ -3,7 +3,6 @@
 <manifest>
   <remote name="pc" fetch="https://github.com/mateusseiboth" />
   <remote name="microg" fetch="https://github.com/lineageos4microg" />
-  <remote name="aosp" fetch="https://android.googlesource.com" />
 
   <!-- drm_hwcomposer that opens every DRM card that exists (UEFI: simpledrm was card0, the GPU is card1). -->
   <remove-project name="platform/external/drm_hwcomposer" />
