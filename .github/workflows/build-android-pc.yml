@@ -67,7 +67,7 @@ jobs:
             command -v "$cmd" >/dev/null 2>&1 || missing+=("$cmd")
           done
           if [ "${#missing[@]}" -ne 0 ]; then
-            printf '::error::Faltan herramientas: %s\\n' "${missing[*]}"
+            printf '::error::Faltan herramientas: %s\n' "${missing[*]}"
             exit 1
           fi
           java -version
@@ -99,7 +99,7 @@ jobs:
           s = p.read_text()
           s = s.replace(
               '<remote name="pc" fetch="https://github.com/mateusseiboth" />',
-              '<remote name="pc" fetch="https://github.com/mateusseiboth" />\\n  <remote name="androidpc" fetch="https://github.com/corre00" />'
+              '<remote name="pc" fetch="https://github.com/mateusseiboth" />\n  <remote name="androidpc" fetch="https://github.com/corre00" />'
           )
           s = s.replace(
               '<project path="device/pc/pc_x86_64" name="android_device_pc_x86_64" remote="pc" revision="lineage-24.0" />',
@@ -147,24 +147,24 @@ jobs:
           test -d external/mesa3d
           MESA_BUILD="$RUNNER_WORKSPACE/mesa-host-build"
           rm -rf "$MESA_BUILD"
-          meson setup "$MESA_BUILD" external/mesa3d \\
-            --prefix=/usr/local \\
-            --buildtype=release \\
-            -Dplatforms= \\
-            -Dgallium-drivers= \\
-            -Dvulkan-drivers= \\
-            -Dllvm=enabled \\
-            -Dshared-llvm=enabled \\
-            -Dmesa-clc=enabled \\
-            -Dinstall-mesa-clc=true \\
-            -Dspirv-tools=enabled \\
-            -Dopengl=false \\
-            -Degl=disabled \\
-            -Dgbm=disabled \\
-            -Dglx=disabled \\
-            -Dgles1=disabled \\
-            -Dgles2=disabled \\
-            -Dvalgrind=disabled \\
+          meson setup "$MESA_BUILD" external/mesa3d \
+            --prefix=/usr/local \
+            --buildtype=release \
+            -Dplatforms= \
+            -Dgallium-drivers= \
+            -Dvulkan-drivers= \
+            -Dllvm=enabled \
+            -Dshared-llvm=enabled \
+            -Dmesa-clc=enabled \
+            -Dinstall-mesa-clc=true \
+            -Dspirv-tools=enabled \
+            -Dopengl=false \
+            -Degl=disabled \
+            -Dgbm=disabled \
+            -Dglx=disabled \
+            -Dgles1=disabled \
+            -Dgles2=disabled \
+            -Dvalgrind=disabled \
             -Dbuild-tests=false
           meson compile -C "$MESA_BUILD" -j2 mesa_clc vtn_bindgen2
           mkdir -p prebuilts/mesa-build-deps
