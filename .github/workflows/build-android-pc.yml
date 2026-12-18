@@ -35,17 +35,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          sudo apt-get update
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y repo git git-lfs python3 python3-mako openjdk-21-jdk meson rustup grub-efi-amd64-bin sbsigntool openssl xorriso mtools dosfstools curl rpm2cpio cpio build-essential pkg-config bison flex zlib1g-dev libzstd-dev libexpat1-dev clang-22 llvm-22 llvm-22-dev libclc-22-dev libllvmspirvlib-22-dev llvm-spirv-22 spirv-tools-dev
-          if ! command -v rustup >/dev/null 2>&1; then
-            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
-          fi
           export PATH="$HOME/.cargo/bin:$PATH"
+          echo "Se reutilizan las dependencias ya instaladas en el runner persistente."
+          for cmd in repo git git-lfs python3 java meson rustup cargo grub2-mkimage sbsign sbverify openssl xorriso mcopy mkfs.vfat curl rpm2cpio cpio clang-22 llvm-config-22; do
+            command -v "$cmd" >/dev/null 2>&1 || { echo "::error::Falta la herramienta requerida: $cmd"; exit 1; }
+          done
           rustup default stable
           rustup component add rust-src
-          if command -v grub-mkimage >/dev/null 2>&1 && ! command -v grub2-mkimage >/dev/null 2>&1; then
-            sudo ln -sf "$(command -v grub-mkimage)" /usr/local/bin/grub2-mkimage
-          fi
 
       - name: Comprobar capacidad y herramientas del runner
         shell: bash
