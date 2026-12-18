@@ -1,6 +1,9 @@
 name: ANDROID PC — compilación completa
 
 on:
+  push:
+    branches:
+      - ci/android-pc-full-build
   workflow_dispatch:
     inputs:
       clean_build:
