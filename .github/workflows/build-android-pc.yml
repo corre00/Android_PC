@@ -1,0 +1,212 @@
+name: ANDROID PC — compilación completa
+
+on:
+  workflow_dispatch:
+    inputs:
+      clean_build:
+        description: "Borrar out/ antes de compilar (compilación más larga)"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-pc-full-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: [self-hosted, linux, x64, android-pc-builder]
+    timeout-minutes: 1440
+    steps:
+      - name: Obtener configuración ANDROID PC
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: android-pc-config
+          persist-credentials: false
+
+      - name: Instalar herramientas base en Ubuntu
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y repo git git-lfs python3 python3-mako openjdk-21-jdk meson rustup grub-efi-amd64-bin sbsigntool openssl xorriso mtools dosfstools curl rpm2cpio cpio build-essential pkg-config bison flex zlib1g-dev libzstd-dev libexpat1-dev clang-22 llvm-22 llvm-22-dev libclc-22-dev libllvmspirvlib-22-dev llvm-spirv-22 spirv-tools-dev
+          if ! command -v rustup >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+          fi
+          export PATH="$HOME/.cargo/bin:$PATH"
+          rustup default stable
+          rustup component add rust-src
+          if command -v grub-mkimage >/dev/null 2>&1 && ! command -v grub2-mkimage >/dev/null 2>&1; then
+            sudo ln -sf "$(command -v grub-mkimage)" /usr/local/bin/grub2-mkimage
+          fi
+
+      - name: Comprobar capacidad y herramientas del runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat /etc/os-release
+          df -h
+          avail_kb=$(df -Pk "$RUNNER_WORKSPACE" | awk 'NR==2 {print $4}')
+          if [ "$avail_kb" -lt 180000000 ]; then
+            echo "::error::Se necesitan al menos 180 GB libres."
+            exit 1
+          fi
+          free -h
+          mem_kb=$(awk '/MemTotal/ {print $2}' /proc/meminfo)
+          if [ "$mem_kb" -lt 5000000 ]; then
+            echo "::error::Se necesitan al menos 5 GiB de RAM para este intento experimental."
+            exit 1
+          fi
+          required=(repo git git-lfs python3 java meson rustup cargo grub2-mkimage sbsign sbverify openssl xorriso mcopy mkfs.vfat curl rpm2cpio cpio)
+          missing=()
+          for cmd in "${required[@]}"; do
+            command -v "$cmd" >/dev/null 2>&1 || missing+=("$cmd")
+          done
+          if [ "${#missing[@]}" -ne 0 ]; then
+            printf '::error::Faltan herramientas: %s\\n' "${missing[*]}"
+            exit 1
+          fi
+          java -version
+          repo version
+          meson --version
+          rustc --version
+          cargo --version
+
+      - name: Sincronizar LineageOS y manifiesto ANDROID PC
+        shell: bash
+        run: |
+          set -euo pipefail
+          CONFIG_DIR="$GITHUB_WORKSPACE/android-pc-config"
+          SOURCE_MANIFEST="$CONFIG_DIR/local_manifest.xml"
+          test -s "$SOURCE_MANIFEST" || { echo "::error::No se encuentra local_manifest.xml o está vacío en $CONFIG_DIR"; exit 1; }
+          echo "Manifiesto fuente: $(wc -c < "$SOURCE_MANIFEST") bytes"
+          rm -rf "$RUNNER_WORKSPACE/android-pc-src"
+          mkdir -p "$RUNNER_WORKSPACE/android-pc-src"
+          cd "$RUNNER_WORKSPACE/android-pc-src"
+          repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs
+          test -s .repo/manifests/default.xml || { echo "::error::repo init no creó el manifiesto base de LineageOS"; exit 1; }
+          mkdir -p .repo/local_manifests
+          cp "$SOURCE_MANIFEST" .repo/local_manifests/pc.xml
+          test -s .repo/local_manifests/pc.xml || { echo "::error::No se pudo copiar el manifiesto local"; exit 1; }
+          echo "Manifiesto local copiado: $(wc -c < .repo/local_manifests/pc.xml) bytes"
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path(".repo/local_manifests/pc.xml")
+          s = p.read_text()
+          s = s.replace(
+              '<remote name="pc" fetch="https://github.com/mateusseiboth" />',
+              '<remote name="pc" fetch="https://github.com/mateusseiboth" />\\n  <remote name="androidpc" fetch="https://github.com/corre00" />'
+          )
+          s = s.replace(
+              '<project path="device/pc/pc_x86_64" name="android_device_pc_x86_64" remote="pc" revision="lineage-24.0" />',
+              '<project path="device/pc/pc_x86_64" name="Android-PC" remote="androidpc" revision="lineage-24.0" />'
+          )
+          if 'name="Android-PC" remote="androidpc"' not in s:
+              raise SystemExit("No se pudo configurar el árbol de dispositivo privado ANDROID PC.")
+          import xml.etree.ElementTree as ET
+          ET.fromstring(s)
+          p.write_text(s)
+          PY
+          repo sync -c --force-sync --no-clone-bundle --no-tags -j2
+
+      - name: Preparar claves Secure Boot, shim y herramientas Rust
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_WORKSPACE/android-pc-src"
+          export PC_SECUREBOOT_KEYS="$HOME/keys"
+          mkdir -p "$PC_SECUREBOOT_KEYS"
+          if [ ! -f "$PC_SECUREBOOT_KEYS/pc-secureboot.key" ] || [ ! -f "$PC_SECUREBOOT_KEYS/pc-secureboot.crt" ]; then
+            device/pc/pc_x86_64/secureboot/make_keys.sh
+          fi
+          device/pc/pc_x86_64/secureboot/fetch_shim.sh
+          rustup target add x86_64-linux-android i686-linux-android
+          cargo install bindgen-cli cbindgen --locked
+
+      - name: Aplicar parches, preparar firmware y compilar kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_WORKSPACE/android-pc-src"
+          device/pc/pc_x86_64/patches/apply.sh
+          device/pc/pc_x86_64/kernel/stage_firmware.sh
+          PC_SECUREBOOT_KEYS="$HOME/keys" device/pc/pc_x86_64/kernel/build_kernel.sh
+
+      - name: Construir herramientas host de Mesa (LLVM 22)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_WORKSPACE/android-pc-src"
+          export PATH="$HOME/.cargo/bin:$PATH"
+          llvm-config-22 --version
+          test "$(llvm-config-22 --version | cut -d. -f1)" = "22"
+          test -d external/mesa3d
+          MESA_BUILD="$RUNNER_WORKSPACE/mesa-host-build"
+          rm -rf "$MESA_BUILD"
+          meson setup "$MESA_BUILD" external/mesa3d \\
+            --prefix=/usr/local \\
+            --buildtype=release \\
+            -Dplatforms= \\
+            -Dgallium-drivers= \\
+            -Dvulkan-drivers= \\
+            -Dllvm=enabled \\
+            -Dshared-llvm=enabled \\
+            -Dmesa-clc=enabled \\
+            -Dinstall-mesa-clc=true \\
+            -Dspirv-tools=enabled \\
+            -Dopengl=false \\
+            -Degl=disabled \\
+            -Dgbm=disabled \\
+            -Dglx=disabled \\
+            -Dgles1=disabled \\
+            -Dgles2=disabled \\
+            -Dvalgrind=disabled \\
+            -Dbuild-tests=false
+          meson compile -C "$MESA_BUILD" -j2 mesa_clc vtn_bindgen2
+          mkdir -p prebuilts/mesa-build-deps
+          MESA_CLC="$(find "$MESA_BUILD" -type f -name mesa_clc -perm /111 -print -quit)"
+          VTN_BINDGEN2="$(find "$MESA_BUILD" -type f -name vtn_bindgen2 -perm /111 -print -quit)"
+          test -n "$MESA_CLC" && test -n "$VTN_BINDGEN2"
+          install -m 0755 "$MESA_CLC" prebuilts/mesa-build-deps/mesa_clc
+          install -m 0755 "$VTN_BINDGEN2" prebuilts/mesa-build-deps/vtn_bindgen2
+          test -x prebuilts/mesa-build-deps/mesa_clc
+          test -x prebuilts/mesa-build-deps/vtn_bindgen2
+          echo "Herramientas Mesa verificadas:"
+          ls -lh prebuilts/mesa-build-deps/mesa_clc prebuilts/mesa-build-deps/vtn_bindgen2
+
+      - name: Compilar imagen Android
+        shell: bash
+        env:
+          GOGC: "50"
+          GOMEMLIMIT: "5GiB"
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_WORKSPACE/android-pc-src"
+          if [ "${{ inputs.clean_build }}" = "true" ]; then
+            rm -rf out
+          fi
+          source build/envsetup.sh
+          lunch lineage_pc_x86_64-userdebug
+          m systemimage -j1
+
+      - name: Generar ISO y SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_WORKSPACE/android-pc-src"
+          python3 device/pc/pc_x86_64/iso/build_iso.py "$RUNNER_WORKSPACE/ANDROID-PC-${GITHUB_SHA::12}.iso"
+          sha256sum "$RUNNER_WORKSPACE/ANDROID-PC-${GITHUB_SHA::12}.iso" | tee "$RUNNER_WORKSPACE/ANDROID-PC-${GITHUB_SHA::12}.iso.sha256"
+
+      - name: Guardar ISO como artefacto de la ejecución
+        uses: actions/upload-artifact@v4
+        with:
+          name: ANDROID-PC-${{ github.sha }}
+          path: |
+            ${{ runner.workspace }}/ANDROID-PC-*.iso
+            ${{ runner.workspace }}/ANDROID-PC-*.iso.sha256
+          if-no-files-found: error
+          retention-days: 7
