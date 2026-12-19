@@ -131,6 +131,8 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_WORKSPACE/android-pc-src"
+          git config --global user.name "ANDROID PC Builder"
+          git config --global user.email "android-pc-builder@users.noreply.github.com"
           device/pc/pc_x86_64/patches/apply.sh
           device/pc/pc_x86_64/kernel/stage_firmware.sh
           PC_SECUREBOOT_KEYS="$HOME/keys" device/pc/pc_x86_64/kernel/build_kernel.sh
