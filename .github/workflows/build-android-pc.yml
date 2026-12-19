@@ -83,9 +83,9 @@ jobs:
           SOURCE_MANIFEST="$CONFIG_DIR/local_manifest.xml"
           test -s "$SOURCE_MANIFEST" || { echo "::error::No se encuentra local_manifest.xml o está vacío en $CONFIG_DIR"; exit 1; }
           echo "Manifiesto fuente: $(wc -c < "$SOURCE_MANIFEST") bytes"
-          rm -rf "$RUNNER_WORKSPACE/android-pc-src"
           mkdir -p "$RUNNER_WORKSPACE/android-pc-src"
           cd "$RUNNER_WORKSPACE/android-pc-src"
+          # Reutilizar el checkout persistente: no borrar los cientos de repos ya sincronizados.
           repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs
           test -s .repo/manifests/default.xml || { echo "::error::repo init no creó el manifiesto base de LineageOS"; exit 1; }
           mkdir -p .repo/local_manifests
