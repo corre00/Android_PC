@@ -1,6 +1,9 @@
 name: ANDROID PC — compilación completa
 
 on:
+  push:
+    branches:
+      - ci/android-pc-full-build
   workflow_dispatch:
     inputs:
       clean_build:
@@ -102,9 +105,9 @@ jobs:
           )
           s = s.replace(
               '<project path="device/pc/pc_x86_64" name="android_device_pc_x86_64" remote="pc" revision="lineage-24.0" />',
-              '<project path="device/pc/pc_x86_64" name="Android-PC" remote="androidpc" revision="lineage-24.0" />'
+              '<project path="device/pc/pc_x86_64" name="Android_PC" remote="androidpc" revision="lineage-24.0" />'
           )
-          if 'name="Android-PC" remote="androidpc"' not in s:
+          if 'name="Android_PC" remote="androidpc"' not in s:
               raise SystemExit("No se pudo configurar el árbol de dispositivo privado ANDROID PC.")
           import xml.etree.ElementTree as ET
           ET.fromstring(s)
