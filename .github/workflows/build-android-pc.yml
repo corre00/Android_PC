@@ -37,6 +37,11 @@ jobs:
           set -euo pipefail
           export PATH="$HOME/.cargo/bin:$PATH"
           echo "Se reutilizan las dependencias ya instaladas en el runner persistente."
+          # Cabeceras necesarias para compilar herramientas host del kernel Linux.
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends libssl-dev libelf-dev
+          test -f /usr/include/openssl/opensslv.h
+          test -f /usr/include/gelf.h
           for cmd in repo git git-lfs python3 java meson rustup cargo grub2-mkimage sbsign sbverify openssl xorriso mcopy mkfs.vfat curl rpm2cpio cpio clang-22 llvm-config-22; do
             command -v "$cmd" >/dev/null 2>&1 || { echo "::error::Falta la herramienta requerida: $cmd"; exit 1; }
           done
