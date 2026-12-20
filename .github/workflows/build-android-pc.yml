@@ -50,6 +50,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # Eliminar únicamente productos de compilaciones interrumpidas; conservar fuentes y .repo.
+          rm -rf "$RUNNER_WORKSPACE/android-pc-src/out" "$RUNNER_WORKSPACE/mesa-host-build"
+          echo "Limpieza de salidas de compilación anteriores completada."
           cat /etc/os-release
           df -h
           avail_kb=$(df -Pk "$RUNNER_WORKSPACE" | awk 'NR==2 {print $4}')
