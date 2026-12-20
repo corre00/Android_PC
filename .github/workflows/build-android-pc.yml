@@ -95,24 +95,6 @@ jobs:
           cp "$SOURCE_MANIFEST" .repo/local_manifests/pc.xml
           test -s .repo/local_manifests/pc.xml || { echo "::error::No se pudo copiar el manifiesto local"; exit 1; }
           echo "Manifiesto local copiado: $(wc -c < .repo/local_manifests/pc.xml) bytes"
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path(".repo/local_manifests/pc.xml")
-          s = p.read_text()
-          s = s.replace(
-              '<remote name="pc" fetch="https://github.com/mateusseiboth" />',
-              '<remote name="pc" fetch="https://github.com/mateusseiboth" />\n  <remote name="androidpc" fetch="https://github.com/corre00" />'
-          )
-          s = s.replace(
-              '<project path="device/pc/pc_x86_64" name="android_device_pc_x86_64" remote="pc" revision="lineage-24.0" />',
-              '<project path="device/pc/pc_x86_64" name="Android_PC" remote="androidpc" revision="lineage-24.0" />'
-          )
-          if 'name="Android_PC" remote="androidpc"' not in s:
-              raise SystemExit("No se pudo configurar el árbol de dispositivo privado ANDROID PC.")
-          import xml.etree.ElementTree as ET
-          ET.fromstring(s)
-          p.write_text(s)
-          PY
           repo sync -c --force-sync --no-clone-bundle --no-tags -j2
 
       - name: Preparar claves Secure Boot, shim y herramientas Rust
@@ -213,4 +195,4 @@ jobs:
             ${{ runner.workspace }}/ANDROID-PC-*.iso
             ${{ runner.workspace }}/ANDROID-PC-*.iso.sha256
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 30
