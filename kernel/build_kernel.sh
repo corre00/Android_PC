@@ -47,7 +47,7 @@ done
 # Type Cover, shutdown and GPE quirks. They act on Surface hardware only. Left out: secureboot (its NX
 # revert does nothing with CONFIG_EFI_DXE_MEM_ATTRIBUTES, and Android does not hibernate) and cameras
 # (no camera HAL for IPU3, and it changes ACPI device enumeration on every PC).
-SURFACE=${KERNEL_SURFACE_PATCHES:-$TOP/external/linux-surface/patches/7.2}
+SURFACE=${KERNEL_SURFACE_PATCHES:-$HERE/patches-linux-surface/7.2}
 SURFACE_SETS=(surface3 mwifiex ath10k ipts ithc surface-sam surface-sam-over-hid surface-button
     surface-typecover surface-shutdown surface-gpe amd-gpio hid-surface)
 SURFACE_FILES=()
