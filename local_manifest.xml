@@ -106,6 +106,8 @@
   <project path="external/kernelsu" name="KernelSU" remote="pc" revision="lineage-24.0" />
   <project path="packages/apps/PcGames" name="android_packages_apps_PcGames" remote="pc" revision="lineage-24.0" />
   <project path="external/intel-vaapi-driver" name="android_external_intel-vaapi-driver" remote="pc" revision="lineage-24.0" />
+  <!-- Sustituir la copia AOSP: ANDROID PC usa su fork con Android.bp. -->
+  <remove-project name="platform/external/rust/cros-libva" />
   <project path="external/rust/cros-libva" name="android_external_rust_cros-libva" remote="pc" revision="lineage-24.0" groups="pdk" />
   <project path="external/mesa3d" name="android_external_mesa3d" remote="pc" revision="lineage-24.0" groups="pdk-cw-fs,pdk-fs" />
   <project path="frameworks/av" name="android_frameworks_av" remote="pc" revision="pc" groups="pdk,sysui-studio" />
