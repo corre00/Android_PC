@@ -50,8 +50,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # Eliminar únicamente productos de compilaciones interrumpidas; conservar fuentes y .repo.
-          rm -rf "$RUNNER_WORKSPACE/android-pc-src/out" "$RUNNER_WORKSPACE/mesa-host-build"
+          # Conservar out/ y los productos compilados; limpiar únicamente Mesa host.
+          rm -rf "$RUNNER_WORKSPACE/mesa-host-build"
           echo "Limpieza de salidas de compilación anteriores completada."
           cat /etc/os-release
           df -h
@@ -98,7 +98,7 @@ jobs:
           cp "$SOURCE_MANIFEST" .repo/local_manifests/pc.xml
           test -s .repo/local_manifests/pc.xml || { echo "::error::No se pudo copiar el manifiesto local"; exit 1; }
           echo "Manifiesto local copiado: $(wc -c < .repo/local_manifests/pc.xml) bytes"
-          repo sync -c --force-sync --no-clone-bundle --no-tags -j2
+          repo sync -c --no-clone-bundle --no-tags -j2
 
       - name: Preparar claves Secure Boot, shim y herramientas Rust
         shell: bash
