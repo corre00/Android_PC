@@ -95,9 +95,14 @@ jobs:
           repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs
           test -s .repo/manifests/default.xml || { echo "::error::repo init no creó el manifiesto base de LineageOS"; exit 1; }
           mkdir -p .repo/local_manifests
+          # El árbol de trabajo es persistente: eliminar manifiestos XML antiguos para evitar
+          # que proyectos añadidos en ejecuciones anteriores se mezclen con el manifiesto actual.
+          find .repo/local_manifests -maxdepth 1 -type f -name '*.xml' -print -delete
           cp "$SOURCE_MANIFEST" .repo/local_manifests/pc.xml
           test -s .repo/local_manifests/pc.xml || { echo "::error::No se pudo copiar el manifiesto local"; exit 1; }
           echo "Manifiesto local copiado: $(wc -c < .repo/local_manifests/pc.xml) bytes"
+          echo "Manifiestos activos:"
+          find .repo/local_manifests -maxdepth 1 -type f -name '*.xml' -printf '%f\\n'
           repo sync -c --no-clone-bundle --no-tags -j2
 
       - name: Preparar claves Secure Boot, shim y herramientas Rust
