@@ -109,6 +109,11 @@
   <!-- Sustituir la copia AOSP: ANDROID PC usa su fork con Android.bp. -->
   <remove-project name="platform/external/rust/cros-libva" />
   <project path="external/rust/cros-libva" name="android_external_rust_cros-libva" remote="pc" revision="lineage-24.0" groups="pdk" />
+  <!-- Sustituir las entradas AOSP/LineageOS por los forks requeridos por ANDROID PC. -->
+  <remove-project name="platform/external/mesa3d" />
+  <remove-project name="LineageOS/android_frameworks_av" />
+  <remove-project name="LineageOS/android_hardware_interfaces" />
+  <remove-project name="LineageOS/android_packages_modules_Wifi" />
   <project path="external/mesa3d" name="android_external_mesa3d" remote="pc" revision="lineage-24.0" groups="pdk-cw-fs,pdk-fs" />
   <project path="frameworks/av" name="android_frameworks_av" remote="pc" revision="pc" groups="pdk,sysui-studio" />
   <project path="hardware/interfaces" name="android_hardware_interfaces" remote="pc" revision="pc" groups="pdk,sysui-studio" />
