@@ -37,6 +37,8 @@ jobs:
           set -euo pipefail
           export PATH="/usr/lib/llvm-22/bin:$HOME/.cargo/bin:$PATH"
           echo "Se reutilizan las dependencias ya instaladas en el runner persistente."
+          echo "BUILD_ROOT=/mnt/e/ANDROID-PC-BUILD" >> "$GITHUB_ENV"
+          mkdir -p /mnt/e/ANDROID-PC-BUILD
           # Flex y Bison se instalan manualmente en el Ubuntu persistente del runner.
           command -v flex >/dev/null 2>&1 || { echo "::error::Falta flex. Instálalo en Ubuntu."; exit 1; }
           command -v bison >/dev/null 2>&1 || { echo "::error::Falta bison. Instálalo en Ubuntu."; exit 1; }
@@ -54,11 +56,11 @@ jobs:
         run: |
           set -euo pipefail
           # Conservar out/ y los productos compilados; limpiar únicamente Mesa host.
-          rm -rf "$RUNNER_WORKSPACE/mesa-host-build"
+          rm -rf "$BUILD_ROOT/mesa-host-build"
           echo "Limpieza de salidas de compilación anteriores completada."
           cat /etc/os-release
           df -h
-          avail_kb=$(df -Pk "$RUNNER_WORKSPACE" | awk 'NR==2 {print $4}')
+          avail_kb=$(df -Pk "$BUILD_ROOT" | awk 'NR==2 {print $4}')
           if [ "$avail_kb" -lt 180000000 ]; then
             echo "::error::Se necesitan al menos 180 GB libres."
             exit 1
@@ -92,7 +94,12 @@ jobs:
           SOURCE_MANIFEST="$CONFIG_DIR/local_manifest.xml"
           test -s "$SOURCE_MANIFEST" || { echo "::error::No se encuentra local_manifest.xml o está vacío en $CONFIG_DIR"; exit 1; }
           echo "Manifiesto fuente: $(wc -c < "$SOURCE_MANIFEST") bytes"
-          mkdir -p "$RUNNER_WORKSPACE/android-pc-src"
+          mkdir -p "$BUILD_ROOT"
+          if [ -d "$RUNNER_WORKSPACE/android-pc-src/.repo" ] && [ ! -d "$BUILD_ROOT/android-pc-src/.repo" ]; then
+            echo "Trasladando el árbol persistente existente a la unidad E: sin eliminar el original."
+            cp -a $BUILD_ROOT/android-pc-src "$BUILD_ROOT/"
+          fi
+          mkdir -p "$BUILD_ROOT/android-pc-src"
           cd "$RUNNER_WORKSPACE/android-pc-src"
           # El árbol de trabajo es persistente: limpiar manifiestos antiguos ANTES de repo init,
           # porque repo init también procesa los XML locales existentes.
@@ -142,7 +149,7 @@ jobs:
           llvm-config-22 --version
           test "$(llvm-config-22 --version | cut -d. -f1)" = "22"
           test -d external/mesa3d
-          MESA_BUILD="$RUNNER_WORKSPACE/mesa-host-build"
+          MESA_BUILD=$BUILD_ROOT/mesa-host-build
           rm -rf "$MESA_BUILD"
           meson setup "$MESA_BUILD" external/mesa3d \
             --prefix=/usr/local \
@@ -195,15 +202,15 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_WORKSPACE/android-pc-src"
-          python3 device/pc/pc_x86_64/iso/build_iso.py "$RUNNER_WORKSPACE/ANDROID-PC-${GITHUB_SHA::12}.iso"
-          sha256sum "$RUNNER_WORKSPACE/ANDROID-PC-${GITHUB_SHA::12}.iso" | tee "$RUNNER_WORKSPACE/ANDROID-PC-${GITHUB_SHA::12}.iso.sha256"
+          python3 device/pc/pc_x86_64/iso/build_iso.py $BUILD_ROOT/ANDROID-PC-${GITHUB_SHA::12}.iso
+          sha256sum "$RUNNER_WORKSPACE/ANDROID-PC-${GITHUB_SHA::12}.iso" | tee $BUILD_ROOT/ANDROID-PC-${GITHUB_SHA::12}.iso.sha256
 
       - name: Guardar ISO como artefacto de la ejecución
         uses: actions/upload-artifact@v4
         with:
           name: ANDROID-PC-${{ github.sha }}
           path: |
-            ${{ runner.workspace }}/ANDROID-PC-*.iso
-            ${{ runner.workspace }}/ANDROID-PC-*.iso.sha256
+            /mnt/e/ANDROID-PC-BUILD/ANDROID-PC-*.iso
+            /mnt/e/ANDROID-PC-BUILD/ANDROID-PC-*.iso.sha256
           if-no-files-found: error
           retention-days: 30
