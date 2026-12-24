@@ -37,11 +37,9 @@ jobs:
           set -euo pipefail
           export PATH="/usr/lib/llvm-22/bin:$HOME/.cargo/bin:$PATH"
           echo "Se reutilizan las dependencias ya instaladas en el runner persistente."
-          # Dependencias necesarias para generar la configuración del kernel Linux.
-          if ! command -v flex >/dev/null 2>&1 || ! command -v bison >/dev/null 2>&1; then
-            sudo -n apt-get update
-            sudo -n apt-get install -y flex bison
-          fi
+          # Flex y Bison se instalan manualmente en el Ubuntu persistente del runner.
+          command -v flex >/dev/null 2>&1 || { echo "::error::Falta flex. Instálalo en Ubuntu."; exit 1; }
+          command -v bison >/dev/null 2>&1 || { echo "::error::Falta bison. Instálalo en Ubuntu."; exit 1; }
           # Estas cabeceras se instalan una sola vez en Ubuntu, fuera del runner.
           test -f /usr/include/openssl/opensslv.h || { echo "::error::Falta libssl-dev. Instálalo en Ubuntu."; exit 1; }
           test -f /usr/include/gelf.h || { echo "::error::Falta libelf-dev. Instálalo en Ubuntu."; exit 1; }
