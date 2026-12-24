@@ -97,10 +97,10 @@ jobs:
           mkdir -p "$BUILD_ROOT"
           if [ -d "$RUNNER_WORKSPACE/android-pc-src/.repo" ] && [ ! -d "$BUILD_ROOT/android-pc-src/.repo" ]; then
             echo "Trasladando el árbol persistente existente a la unidad E: sin eliminar el original."
-            cp -a $BUILD_ROOT/android-pc-src "$BUILD_ROOT/"
+            cp -a "$RUNNER_WORKSPACE/android-pc-src" "$BUILD_ROOT/"
           fi
           mkdir -p "$BUILD_ROOT/android-pc-src"
-          cd "$RUNNER_WORKSPACE/android-pc-src"
+          cd "$BUILD_ROOT/android-pc-src"
           # El árbol de trabajo es persistente: limpiar manifiestos antiguos ANTES de repo init,
           # porque repo init también procesa los XML locales existentes.
           mkdir -p .repo/local_manifests
@@ -119,7 +119,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cd "$RUNNER_WORKSPACE/android-pc-src"
+          cd "$BUILD_ROOT/android-pc-src"
           export PC_SECUREBOOT_KEYS="$HOME/keys"
           mkdir -p "$PC_SECUREBOOT_KEYS"
           if [ ! -f "$PC_SECUREBOOT_KEYS/pc-secureboot.key" ] || [ ! -f "$PC_SECUREBOOT_KEYS/pc-secureboot.crt" ]; then
@@ -133,7 +133,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cd "$RUNNER_WORKSPACE/android-pc-src"
+          cd "$BUILD_ROOT/android-pc-src"
           git config --global user.name "ANDROID PC Builder"
           git config --global user.email "android-pc-builder@users.noreply.github.com"
           device/pc/pc_x86_64/patches/apply.sh
@@ -144,7 +144,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cd "$RUNNER_WORKSPACE/android-pc-src"
+          cd "$BUILD_ROOT/android-pc-src"
           export PATH="/usr/lib/llvm-22/bin:$HOME/.cargo/bin:$PATH"
           llvm-config-22 --version
           test "$(llvm-config-22 --version | cut -d. -f1)" = "22"
@@ -189,7 +189,7 @@ jobs:
           GOMEMLIMIT: "5GiB"
         run: |
           set -euo pipefail
-          cd "$RUNNER_WORKSPACE/android-pc-src"
+          cd "$BUILD_ROOT/android-pc-src"
           if [ "${{ inputs.clean_build }}" = "true" ]; then
             rm -rf out
           fi
@@ -201,9 +201,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cd "$RUNNER_WORKSPACE/android-pc-src"
-          python3 device/pc/pc_x86_64/iso/build_iso.py $BUILD_ROOT/ANDROID-PC-${GITHUB_SHA::12}.iso
-          sha256sum "$RUNNER_WORKSPACE/ANDROID-PC-${GITHUB_SHA::12}.iso" | tee $BUILD_ROOT/ANDROID-PC-${GITHUB_SHA::12}.iso.sha256
+          cd "$BUILD_ROOT/android-pc-src"
+          python3 device/pc/pc_x86_64/iso/build_iso.py "$BUILD_ROOT/ANDROID-PC-${GITHUB_SHA::12}.iso"
+          sha256sum "$BUILD_ROOT/ANDROID-PC-${GITHUB_SHA::12}.iso" | tee "$BUILD_ROOT/ANDROID-PC-${GITHUB_SHA::12}.iso.sha256"
 
       - name: Guardar ISO como artefacto de la ejecución
         uses: actions/upload-artifact@v4
