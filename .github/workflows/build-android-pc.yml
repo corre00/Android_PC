@@ -1,9 +1,7 @@
 name: ANDROID PC — compilación completa
 
 on:
-  push:
-    branches:
-      - ci/android-pc-full-build
+  # Ejecución manual: evita iniciar una compilación al guardar cambios en este workflow.
   workflow_dispatch:
     inputs:
       clean_build:
@@ -94,13 +92,19 @@ jobs:
           SOURCE_MANIFEST="$CONFIG_DIR/local_manifest.xml"
           test -s "$SOURCE_MANIFEST" || { echo "::error::No se encuentra local_manifest.xml o está vacío en $CONFIG_DIR"; exit 1; }
           echo "Manifiesto fuente: $(wc -c < "$SOURCE_MANIFEST") bytes"
-          mkdir -p "$BUILD_ROOT"
-          if [ -d "$RUNNER_WORKSPACE/android-pc-src/.repo" ] && [ ! -d "$BUILD_ROOT/android-pc-src/.repo" ]; then
-            echo "Trasladando el árbol persistente existente a la unidad E: sin eliminar el original."
-            cp -a "$RUNNER_WORKSPACE/android-pc-src" "$BUILD_ROOT/"
-          fi
+          # Verificar que el árbol Android solo puede residir en la unidad E:.
+          test -d /mnt/e || { echo "::error::La unidad E: no está montada en /mnt/e."; exit 1; }
+          test "$(realpath -m "$BUILD_ROOT")" = "/mnt/e/ANDROID-PC-BUILD" || { echo "::error::BUILD_ROOT no apunta a E:\\ANDROID-PC-BUILD."; exit 1; }
+          case "$(realpath -m "$BUILD_ROOT")/" in
+            "$(realpath -m "$RUNNER_WORKSPACE")/"*) echo "::error::El árbol de compilación no puede estar dentro del workspace del runner."; exit 1 ;;
+          esac
           mkdir -p "$BUILD_ROOT/android-pc-src"
           cd "$BUILD_ROOT/android-pc-src"
+          # No copiar desde C:. Si E: no contiene un checkout, solo se permite iniciar en una carpeta vacía.
+          if [ ! -d .repo ] && find . -mindepth 1 -maxdepth 1 -print -quit | grep -q .; then
+            echo "::error::Hay archivos en android-pc-src pero no existe .repo. Se detiene para no sobrescribir ni duplicar datos."
+            exit 1
+          fi
           # El árbol de trabajo es persistente: limpiar manifiestos antiguos ANTES de repo init,
           # porque repo init también procesa los XML locales existentes.
           mkdir -p .repo/local_manifests
