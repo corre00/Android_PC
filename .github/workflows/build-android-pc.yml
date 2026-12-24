@@ -93,7 +93,7 @@ jobs:
           test -s "$SOURCE_MANIFEST" || { echo "::error::No se encuentra local_manifest.xml o está vacío en $CONFIG_DIR"; exit 1; }
           echo "Manifiesto fuente: $(wc -c < "$SOURCE_MANIFEST") bytes"
           # Verificar que el árbol Android solo puede residir en la unidad E:.
-          test -d /mnt/e || { echo "::error::La unidad E: no está montada en /mnt/e."; exit 1; }
+          mountpoint -q /mnt/e || { echo "::error::La unidad E: no está montada en /mnt/e."; exit 1; }
           test "$(realpath -m "$BUILD_ROOT")" = "/mnt/e/ANDROID-PC-BUILD" || { echo "::error::BUILD_ROOT no apunta a E:\\ANDROID-PC-BUILD."; exit 1; }
           case "$(realpath -m "$BUILD_ROOT")/" in
             "$(realpath -m "$RUNNER_WORKSPACE")/"*) echo "::error::El árbol de compilación no puede estar dentro del workspace del runner."; exit 1 ;;
